@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
 
-/** Ledgr mark: three ledger bars rising inside a rounded crimson tile. */
+/** Rayza mark: three ledger bars rising inside a rounded crimson tile. */
 export function LogoMark({ className }: { className?: string }) {
   // Unique gradient ids: the mark renders in both the (hidden) sidebar and the mobile header.
   const uid = useId().replace(/:/g, '');
@@ -34,8 +34,8 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
     <span className={cn('flex items-center gap-2.5', className)}>
       <LogoMark />
       {!compact && (
-        <span className="text-[17px] font-semibold tracking-tight text-white">
-          Ledgr<span className="text-crimson-400">.</span>
+        <span className="text-[16px] font-bold tracking-[0.14em] text-white">
+          RAYZA<span className="text-crimson-400">.</span>
         </span>
       )}
     </span>

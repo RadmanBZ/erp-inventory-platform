@@ -1,6 +1,6 @@
 'use client';
 
-import { BILL_STATUS } from '@ledgr/shared';
+import { BILL_STATUS } from '@rayza/shared';
 import { DocList } from '@/components/docs/doc-list';
 import { StatusBadge } from '@/components/ui/badge';
 import { fmtDate, formatMoney } from '@/lib/format';

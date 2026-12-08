@@ -957,7 +957,7 @@ ALTER TABLE "Payment" ADD CONSTRAINT "Payment_billId_fkey" FOREIGN KEY ("billId"
 -- Hand-written: append-only guarantees for the stock ledger and audit trail.
 -- The application role can INSERT but any UPDATE/DELETE is rejected by the DB.
 -- ---------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION ledgr_forbid_mutation() RETURNS trigger AS $$
+CREATE OR REPLACE FUNCTION rayza_forbid_mutation() RETURNS trigger AS $$
 BEGIN
   RAISE EXCEPTION '% is append-only', TG_TABLE_NAME USING ERRCODE = 'restrict_violation';
 END;
@@ -965,11 +965,11 @@ $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER stock_movement_append_only
   BEFORE UPDATE OR DELETE ON "StockMovement"
-  FOR EACH ROW EXECUTE FUNCTION ledgr_forbid_mutation();
+  FOR EACH ROW EXECUTE FUNCTION rayza_forbid_mutation();
 
 CREATE TRIGGER audit_log_append_only
   BEFORE UPDATE OR DELETE ON "AuditLog"
-  FOR EACH ROW EXECUTE FUNCTION ledgr_forbid_mutation();
+  FOR EACH ROW EXECUTE FUNCTION rayza_forbid_mutation();
 
 -- Domain checks the ORM cannot express.
 ALTER TABLE "StockLevel" ADD CONSTRAINT stock_reserved_non_negative CHECK ("reserved" >= 0);

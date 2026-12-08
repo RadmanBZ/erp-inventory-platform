@@ -7,7 +7,7 @@ import { RouteProgress } from './route-progress';
 import { Sidebar } from './sidebar';
 import { Topbar } from './topbar';
 
-const COLLAPSE_KEY = 'ledgr.sidebar.collapsed';
+const COLLAPSE_KEY = 'rayza.sidebar.collapsed';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   // The shell only renders client-side (after the session loads), so reading storage here is safe.

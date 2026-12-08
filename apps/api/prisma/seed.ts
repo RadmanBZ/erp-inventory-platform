@@ -3,11 +3,11 @@
  * domain services (so stock ledger, costing, numbering, VAT and audit are all consistent).
  * Deterministic: the same seed produces the same company every time.
  *
- *   pnpm --filter @ledgr/api db:seed
+ *   pnpm --filter @rayza/api db:seed
  */
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
-import { SYSTEM_ROLES } from '@ledgr/shared';
+import { SYSTEM_ROLES } from '@rayza/shared';
 import { AppModule } from '../src/app.module';
 import type { Product, Warehouse } from '../src/generated/prisma/client';
 import { RequestContext } from '../src/common/http/request-context';
@@ -142,14 +142,14 @@ async function main() {
     const role = await db.role.create({ data: { ...r, isSystem: true } });
     roles.set(r.name, role.id);
   }
-  const password = await hashPassword(process.env.SEED_PASSWORD ?? 'Ledgr-Demo-2026');
+  const password = await hashPassword(process.env.SEED_PASSWORD ?? 'Rayza-Demo-2026');
   const people: [string, string, string][] = [
-    ['admin@ledgr.demo', 'Radman Bayatzadeh', 'Administrator'],
-    ['khalid@ledgr.demo', 'Khalid Al-Rawahi', 'Operations Manager'],
-    ['sara@ledgr.demo', 'Sara Al-Balushi', 'Sales'],
-    ['ahmed@ledgr.demo', 'Ahmed Al-Harthy', 'Warehouse'],
-    ['maryam@ledgr.demo', 'Maryam Al-Lawati', 'Accountant'],
-    ['auditor@ledgr.demo', 'External Auditor', 'Viewer'],
+    ['admin@rayza.demo', 'Radman Bayatzadeh', 'Administrator'],
+    ['khalid@rayza.demo', 'Khalid Al-Rawahi', 'Operations Manager'],
+    ['sara@rayza.demo', 'Sara Al-Balushi', 'Sales'],
+    ['ahmed@rayza.demo', 'Ahmed Al-Harthy', 'Warehouse'],
+    ['maryam@rayza.demo', 'Maryam Al-Lawati', 'Accountant'],
+    ['auditor@rayza.demo', 'External Auditor', 'Viewer'],
   ];
   const users = new Map<string, { id: string; name: string; roleName: string }>();
   for (const [email, name, role] of people) {

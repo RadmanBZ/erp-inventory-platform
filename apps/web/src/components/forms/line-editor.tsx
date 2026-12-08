@@ -1,6 +1,6 @@
 'use client';
 
-import { documentTotals, lineTotals, VAT_RATES, type VatCategory } from '@ledgr/shared';
+import { documentTotals, lineTotals, VAT_RATES, type VatCategory } from '@rayza/shared';
 import { Plus, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { formatMoney } from '@/lib/format';

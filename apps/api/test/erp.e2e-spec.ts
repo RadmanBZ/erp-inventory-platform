@@ -7,7 +7,7 @@ import type { PrismaService } from '../src/common/prisma/prisma.service';
  * End-to-end against a real Postgres: security boundaries first, then the money paths
  * (procure-to-pay and order-to-cash) with the invariants that matter for an ERP.
  */
-describe('Ledgr API (e2e)', () => {
+describe('Rayza API (e2e)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   let admin: Awaited<ReturnType<typeof signIn>>;
@@ -33,7 +33,7 @@ describe('Ledgr API (e2e)', () => {
 
     it('sets httpOnly, SameSite=Strict session cookies', async () => {
       const res = await request(app.getHttpServer()).post('/api/v1/auth/login').set('Origin', ORIGIN).send({ email: 'viewer@test.local', password: 'Correct-Horse-Battery-9' }).expect(200);
-      const at = ([] as string[]).concat(res.headers['set-cookie'] ?? []).find((c) => c.startsWith('ledgr_at='))!;
+      const at = ([] as string[]).concat(res.headers['set-cookie'] ?? []).find((c) => c.startsWith('rayza_at='))!;
       expect(at).toMatch(/HttpOnly/i);
       expect(at).toMatch(/SameSite=Strict/i);
     });

@@ -1,6 +1,6 @@
 'use client';
 
-import { CategorySchema } from '@ledgr/shared';
+import { CategorySchema } from '@rayza/shared';
 import { FolderTree, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { CrudSheet } from '@/components/forms/crud-sheet';

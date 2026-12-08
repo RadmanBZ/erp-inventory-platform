@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { dec } from '@ledgr/shared';
-import type { PaymentSchema } from '@ledgr/shared';
+import { dec } from '@rayza/shared';
+import type { PaymentSchema } from '@rayza/shared';
 import type { z } from 'zod';
 import { AuditService } from '../../common/audit/audit.service';
 import { badRequest, conflict, notFound } from '../../common/http/errors';

@@ -1,6 +1,6 @@
 'use client';
 
-import { PERMISSION_GROUPS, PERMISSIONS, type Permission } from '@ledgr/shared';
+import { PERMISSION_GROUPS, PERMISSIONS, type Permission } from '@rayza/shared';
 import { Check, Lock, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';

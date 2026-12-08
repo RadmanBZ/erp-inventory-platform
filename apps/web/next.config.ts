@@ -34,7 +34,7 @@ const config: NextConfig = {
   output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ['@ledgr/shared'],
+  transpilePackages: ['@rayza/shared'],
   agentRules: false,
   devIndicators: false,
   experimental: { optimizePackageImports: ['lucide-react', 'recharts', 'motion'], agentUpgrade: false },

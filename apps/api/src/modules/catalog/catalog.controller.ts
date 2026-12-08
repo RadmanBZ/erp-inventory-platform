@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
-import { CategorySchema, PriceListSchema, ProductSchema, UnitSchema } from '@ledgr/shared';
+import { CategorySchema, PriceListSchema, ProductSchema, UnitSchema } from '@rayza/shared';
 import { z } from 'zod';
 import { RequirePermissions } from '../../common/auth/decorators';
 import { listQuery, type ListQuery } from '../../common/http/pagination';

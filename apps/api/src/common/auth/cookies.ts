@@ -1,9 +1,9 @@
 import type { CookieOptions, Response } from 'express';
 import { env } from '../../config/env';
 
-export const ACCESS_COOKIE = 'ledgr_at';
-export const REFRESH_COOKIE = 'ledgr_rt';
-export const CSRF_COOKIE = 'ledgr_csrf';
+export const ACCESS_COOKIE = 'rayza_at';
+export const REFRESH_COOKIE = 'rayza_rt';
+export const CSRF_COOKIE = 'rayza_csrf';
 
 const base = (): CookieOptions => ({
   httpOnly: true,

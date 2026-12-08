@@ -1,24 +1,24 @@
 # Local, production-like stack:  docker compose up --build   then open http://localhost:3000
 # Seed demo data once:          docker compose run --rm migrate pnpm db:seed
-name: ledgr
+name: rayza
 
 services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: ledgr
-      POSTGRES_PASSWORD: ledgr
-      POSTGRES_DB: ledgr
+      POSTGRES_USER: rayza
+      POSTGRES_PASSWORD: rayza
+      POSTGRES_DB: rayza
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ledgr"]
+      test: ["CMD-SHELL", "pg_isready -U rayza"]
       interval: 3s
       retries: 20
 
   migrate:
     build: { context: ., dockerfile: apps/api/Dockerfile, target: migrate }
     environment: &api-env
-      DATABASE_URL: postgresql://ledgr:ledgr@db:5432/ledgr
+      DATABASE_URL: postgresql://rayza:rayza@db:5432/rayza
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-compose-secret-change-me-0123456789abcdef}
       WEB_ORIGIN: http://localhost:3000
       LLM_PROVIDER: ${LLM_PROVIDER:-fake}

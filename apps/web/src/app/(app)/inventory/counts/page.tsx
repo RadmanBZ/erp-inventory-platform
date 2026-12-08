@@ -1,6 +1,6 @@
 'use client';
 
-import { COUNT_STATUS } from '@ledgr/shared';
+import { COUNT_STATUS } from '@rayza/shared';
 import { ClipboardList } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';

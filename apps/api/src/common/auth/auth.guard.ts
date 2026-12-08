@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
-import type { Permission } from '@ledgr/shared';
+import type { Permission } from '@rayza/shared';
 import type { Request } from 'express';
 import { env } from '../../config/env';
 import { forbidden, unauthorized } from '../http/errors';

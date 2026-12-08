@@ -1,6 +1,6 @@
 'use client';
 
-import { UnitSchema } from '@ledgr/shared';
+import { UnitSchema } from '@rayza/shared';
 import { Plus, Scale } from 'lucide-react';
 import { useState } from 'react';
 import { CrudSheet } from '@/components/forms/crud-sheet';

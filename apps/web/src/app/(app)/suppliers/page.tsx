@@ -1,6 +1,6 @@
 'use client';
 
-import { SupplierSchema } from '@ledgr/shared';
+import { SupplierSchema } from '@rayza/shared';
 import { Building2, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { CrudSheet } from '@/components/forms/crud-sheet';

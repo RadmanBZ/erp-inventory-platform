@@ -1,5 +1,5 @@
 {
-  "name": "@ledgr/shared",
+  "name": "@rayza/shared",
   "version": "1.0.0",
   "private": true,
   "description": "Domain contracts shared by the API and the web app: zod schemas, permissions, money math.",

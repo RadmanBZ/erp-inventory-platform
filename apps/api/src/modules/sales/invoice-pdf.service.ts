@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { formatMoney } from '@ledgr/shared';
+import { formatMoney } from '@rayza/shared';
 import PDFDocument from 'pdfkit';
 import type { SalesService } from './sales.service';
 
@@ -32,7 +32,7 @@ const date = (d: Date) => d.toISOString().slice(0, 10);
 export class InvoicePdfService {
   render(inv: Invoice): Promise<Buffer> {
     const snap = inv.snapshot as unknown as { seller: Party; buyer: Party; footer?: string | null };
-    const doc = new PDFDocument({ size: 'A4', margin: 44, info: { Title: `Tax Invoice ${inv.number}`, Author: snap.seller.name ?? 'Ledgr' } });
+    const doc = new PDFDocument({ size: 'A4', margin: 44, info: { Title: `Tax Invoice ${inv.number}`, Author: snap.seller.name ?? 'Rayza' } });
     const chunks: Buffer[] = [];
     doc.on('data', (c: Buffer) => chunks.push(c));
     const done = new Promise<Buffer>((resolve) => doc.on('end', () => resolve(Buffer.concat(chunks))));
@@ -128,7 +128,7 @@ export class InvoicePdfService {
     doc.font('Helvetica').fontSize(8).fillColor(MUTED);
     doc.text(snap.footer ?? 'Thank you for your business.', L, fy + 10, { width: R - L - 120 });
     doc.text(`Amounts in Omani rial. Total payable ${formatMoney(inv.balance)}.`, L, fy + 24, { width: R - L - 120 });
-    doc.fillColor(CRIMSON).font('Helvetica-Bold').text('Ledgr', R - 100, fy + 10, { width: 100, align: 'right' });
+    doc.fillColor(CRIMSON).font('Helvetica-Bold').text('Rayza', R - 100, fy + 10, { width: 100, align: 'right' });
     doc.end();
     return done;
   }

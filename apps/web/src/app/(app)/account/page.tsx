@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ChangePasswordSchema } from '@ledgr/shared';
+import { ChangePasswordSchema } from '@rayza/shared';
 import { KeyRound, Laptop, LogOut, Smartphone } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';

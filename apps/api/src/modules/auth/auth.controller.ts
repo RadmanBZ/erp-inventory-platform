@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Req, Res } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { ChangePasswordSchema, LoginSchema } from '@ledgr/shared';
+import { ChangePasswordSchema, LoginSchema } from '@rayza/shared';
 import type { Request, Response } from 'express';
 import { clearSessionCookies, REFRESH_COOKIE, setSessionCookies } from '../../common/auth/cookies';
 import { CurrentUser, Public } from '../../common/auth/decorators';

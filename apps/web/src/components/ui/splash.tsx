@@ -55,8 +55,8 @@ export function Splash({ label = 'Preparing your workspace' }: { label?: string 
           transition={{ delay: 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center"
         >
-          <p className="text-lg font-semibold tracking-tight text-white">
-            Ledgr<span className="text-crimson-400">.</span>
+          <p className="text-lg font-bold tracking-[0.14em] text-white">
+            RAYZA<span className="text-crimson-400">.</span>
           </p>
           <p className="mt-1 text-xs tracking-[0.2em] text-zinc-500 uppercase">{label}</p>
         </motion.div>

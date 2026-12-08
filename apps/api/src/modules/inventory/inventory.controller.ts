@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
-import { AdjustmentSchema, StockCountCreateSchema, StockCountEntrySchema, TransferSchema, WarehouseSchema } from '@ledgr/shared';
+import { AdjustmentSchema, StockCountCreateSchema, StockCountEntrySchema, TransferSchema, WarehouseSchema } from '@rayza/shared';
 import { z } from 'zod';
 import { RequirePermissions } from '../../common/auth/decorators';
 import { listQuery, type ListQuery } from '../../common/http/pagination';

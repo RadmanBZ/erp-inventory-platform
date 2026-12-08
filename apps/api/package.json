@@ -1,5 +1,5 @@
 {
-  "name": "@ledgr/api",
+  "name": "@rayza/api",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
-    "@ledgr/shared": "workspace:*",
+    "@rayza/shared": "workspace:*",
     "@nestjs/common": "^11.1.0",
     "@nestjs/core": "^11.1.0",
     "@nestjs/jwt": "^11.0.0",

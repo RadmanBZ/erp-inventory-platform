@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { dec } from '@ledgr/shared';
+import { dec } from '@rayza/shared';
 import { PrismaService } from '../../common/prisma/prisma.service';
 
 const num = (v: string | number | bigint | null | undefined) => Number(v ?? 0);

@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { AssistantQuestionSchema } from '@ledgr/shared';
+import { AssistantQuestionSchema } from '@rayza/shared';
 import type { z } from 'zod';
 import { CurrentUser, RequirePermissions } from '../../common/auth/decorators';
 import type { AuthUser } from '../../common/http/request-context';

@@ -1,6 +1,6 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { ALL_PERMISSIONS } from '@ledgr/shared';
+import { ALL_PERMISSIONS } from '@rayza/shared';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/bootstrap';
@@ -36,7 +36,7 @@ export async function signIn(app: INestApplication, email: string) {
   const agent = request.agent(app.getHttpServer());
   const res = await agent.post('/api/v1/auth/login').set('Origin', ORIGIN).send({ email, password: PASSWORD }).expect(200);
   const cookies = ([] as string[]).concat(res.headers['set-cookie'] ?? []);
-  const csrf = cookies.find((c) => c.startsWith('ledgr_csrf='))!.split(';')[0]!.split('=')[1]!;
+  const csrf = cookies.find((c) => c.startsWith('rayza_csrf='))!.split(';')[0]!.split('=')[1]!;
   const write = (method: 'post' | 'put' | 'patch' | 'delete', path: string, body?: object, key?: string) => {
     const r = agent[method](`/api/v1${path}`).set('Origin', ORIGIN).set('x-csrf-token', csrf);
     if (key) r.set('Idempotency-Key', key);

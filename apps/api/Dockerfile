@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Build from the repository root:  docker build -f apps/api/Dockerfile -t ledgr-api .
+# Build from the repository root:  docker build -f apps/api/Dockerfile -t rayza-api .
 FROM node:22-alpine AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH
 RUN corepack enable
@@ -9,11 +9,11 @@ FROM base AS build
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/api/package.json apps/api/
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --filter @ledgr/api... 
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --filter @rayza/api... 
 COPY packages/shared packages/shared
 COPY apps/api apps/api
-RUN pnpm --filter @ledgr/shared build && pnpm --filter @ledgr/api build \
- && pnpm --filter @ledgr/api deploy --legacy --prod /out \
+RUN pnpm --filter @rayza/shared build && pnpm --filter @rayza/api build \
+ && pnpm --filter @rayza/api deploy --legacy --prod /out \
  && cp -r apps/api/dist apps/api/prisma apps/api/prisma.config.ts /out/
 
 # Runs `prisma migrate deploy` (used by docker compose before the API starts).

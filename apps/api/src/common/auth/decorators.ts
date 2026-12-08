@@ -1,9 +1,9 @@
 import { createParamDecorator, ExecutionContext, SetMetadata } from '@nestjs/common';
-import type { Permission } from '@ledgr/shared';
+import type { Permission } from '@rayza/shared';
 import type { AuthUser } from '../http/request-context';
 
-export const IS_PUBLIC = 'ledgr:public';
-export const PERMISSIONS_KEY = 'ledgr:permissions';
+export const IS_PUBLIC = 'rayza:public';
+export const PERMISSIONS_KEY = 'rayza:permissions';
 
 /** Route needs no session (login, refresh, health). */
 export const Public = () => SetMetadata(IS_PUBLIC, true);

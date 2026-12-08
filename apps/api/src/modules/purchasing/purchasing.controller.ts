@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
-import { GoodsReceiptSchema, PurchaseOrderSchema, SupplierBillSchema, SupplierSchema } from '@ledgr/shared';
+import { GoodsReceiptSchema, PurchaseOrderSchema, SupplierBillSchema, SupplierSchema } from '@rayza/shared';
 import type { z } from 'zod';
 import { RequirePermissions } from '../../common/auth/decorators';
 import { listQuery, type ListQuery } from '../../common/http/pagination';

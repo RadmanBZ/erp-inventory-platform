@@ -1,6 +1,6 @@
 'use client';
 
-import { INVOICE_STATUS } from '@ledgr/shared';
+import { INVOICE_STATUS } from '@rayza/shared';
 import { useState } from 'react';
 import { DocList } from '@/components/docs/doc-list';
 import { Badge, StatusBadge } from '@/components/ui/badge';

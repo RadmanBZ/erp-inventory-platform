@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LoginSchema, type LoginInput } from '@ledgr/shared';
+import { LoginSchema, type LoginInput } from '@rayza/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Boxes, Lock, ReceiptText, ShieldCheck, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -27,7 +27,7 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const form = useForm<LoginInput>({
     resolver: zodResolver(LoginSchema),
-    defaultValues: DEMO ? { email: 'admin@ledgr.demo', password: 'Ledgr-Demo-2026' } : undefined,
+    defaultValues: DEMO ? { email: 'admin@rayza.demo', password: 'Rayza-Demo-2026' } : undefined,
   });
 
   const onSubmit = form.handleSubmit(async (values) => {

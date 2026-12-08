@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CompanySettingsSchema } from '@ledgr/shared';
+import { CompanySettingsSchema } from '@rayza/shared';
 import { Building2, FileText, Package } from 'lucide-react';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';

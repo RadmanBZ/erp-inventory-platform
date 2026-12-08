@@ -1,6 +1,6 @@
 'use client';
 
-import { CustomerSchema } from '@ledgr/shared';
+import { CustomerSchema } from '@rayza/shared';
 import { AlertTriangle, Coins, CreditCard, Pencil, Receipt } from 'lucide-react';
 import { use, useState } from 'react';
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts';

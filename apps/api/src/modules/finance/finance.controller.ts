@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, Query } from '@nestjs/common';
-import { PaymentSchema } from '@ledgr/shared';
+import { PaymentSchema } from '@rayza/shared';
 import { z } from 'zod';
 import { RequirePermissions } from '../../common/auth/decorators';
 import { listQuery, type ListQuery } from '../../common/http/pagination';

@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query } from '@nestjs/common';
-import { CompanySettingsSchema, RoleSchema, UserCreateSchema, UserUpdateSchema, PERMISSION_GROUPS, PERMISSIONS } from '@ledgr/shared';
+import { CompanySettingsSchema, RoleSchema, UserCreateSchema, UserUpdateSchema, PERMISSION_GROUPS, PERMISSIONS } from '@rayza/shared';
 import type { z } from 'zod';
 import { CurrentUser, RequirePermissions } from '../../common/auth/decorators';
 import { listQuery, type ListQuery } from '../../common/http/pagination';

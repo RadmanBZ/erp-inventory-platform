@@ -1,6 +1,6 @@
 'use client';
 
-import { WarehouseSchema } from '@ledgr/shared';
+import { WarehouseSchema } from '@rayza/shared';
 import { MapPin, Plus, Warehouse } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';

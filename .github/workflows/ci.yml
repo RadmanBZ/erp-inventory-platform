@@ -38,23 +38,23 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build shared package
-        run: pnpm --filter @ledgr/shared build
+        run: pnpm --filter @rayza/shared build
       - name: Lint
         run: pnpm -r lint
       - name: Typecheck
         run: pnpm -r typecheck
       - name: Shared domain tests (money, VAT, schemas)
-        run: pnpm --filter @ledgr/shared test
+        run: pnpm --filter @rayza/shared test
       - name: Migrate test database
-        run: pnpm --filter @ledgr/api db:migrate
+        run: pnpm --filter @rayza/api db:migrate
       - name: API tests (unit + e2e against Postgres)
-        run: pnpm --filter @ledgr/api test
+        run: pnpm --filter @rayza/api test
       - name: Seed smoke test (30 simulated days through the real services)
-        run: pnpm --filter @ledgr/api db:seed
+        run: pnpm --filter @rayza/api db:seed
         env:
           SEED_DAYS: "30"
       - name: Build API and web
-        run: pnpm --filter @ledgr/api build && pnpm --filter @ledgr/web build
+        run: pnpm --filter @rayza/api build && pnpm --filter @rayza/web build
 
   docker:
     name: Docker images
@@ -63,6 +63,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
       - name: API image
-        run: docker build -f apps/api/Dockerfile -t ledgr-api .
+        run: docker build -f apps/api/Dockerfile -t rayza-api .
       - name: Web image
-        run: docker build -f apps/web/Dockerfile -t ledgr-web .
+        run: docker build -f apps/web/Dockerfile -t rayza-web .

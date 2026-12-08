@@ -26,7 +26,7 @@ const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
 function csrfToken(): string {
   if (typeof document === 'undefined') return '';
-  const m = document.cookie.match(/(?:^|; )ledgr_csrf=([^;]+)/);
+  const m = document.cookie.match(/(?:^|; )rayza_csrf=([^;]+)/);
   return m?.[1] ? decodeURIComponent(m[1]) : '';
 }
 

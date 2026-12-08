@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { dec, type MovementType } from '@ledgr/shared';
-import type { AdjustmentSchema, StockCountCreateSchema, StockCountEntrySchema, TransferSchema, WarehouseSchema } from '@ledgr/shared';
+import { dec, type MovementType } from '@rayza/shared';
+import type { AdjustmentSchema, StockCountCreateSchema, StockCountEntrySchema, TransferSchema, WarehouseSchema } from '@rayza/shared';
 import type { z } from 'zod';
 import { AuditService } from '../../common/audit/audit.service';
 import { badRequest, conflict, notFound } from '../../common/http/errors';

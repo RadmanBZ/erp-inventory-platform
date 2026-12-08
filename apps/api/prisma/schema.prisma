@@ -1,4 +1,4 @@
-// Ledgr ERP data model.
+// Rayza ERP data model.
 // Conventions: UUIDv7 keys (time-ordered, index friendly), money Decimal(14,3) for OMR baisa,
 // quantities Decimal(14,3), costs Decimal(14,4). Stock is an append-only ledger
 // (StockMovement) with a transactional projection (StockLevel) for fast reads.

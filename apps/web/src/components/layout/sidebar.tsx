@@ -35,7 +35,7 @@ export function Sidebar({
         }}
       />
       <div className="relative flex h-16 items-center justify-between px-5">
-        <Link href="/dashboard" aria-label="Ledgr home">
+        <Link href="/dashboard" aria-label="Rayza home">
           <Logo compact={collapsed} />
         </Link>
         {!collapsed && (

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { dec, qty as fmtQty, weightedAverageCost, type MovementType } from '@ledgr/shared';
+import { dec, qty as fmtQty, weightedAverageCost, type MovementType } from '@rayza/shared';
 import { badRequest } from '../../common/http/errors';
 import { RequestContext } from '../../common/http/request-context';
 import type { Tx } from '../../common/prisma/prisma.service';

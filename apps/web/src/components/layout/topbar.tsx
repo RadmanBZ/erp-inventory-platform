@@ -30,7 +30,7 @@ export function Topbar({ onOpenPalette }: { onOpenPalette: () => void }) {
       </Link>
 
       <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm lg:flex">
-        <span className="text-zinc-500">{nav?.section ?? 'Ledgr'}</span>
+        <span className="text-zinc-500">{nav?.section ?? 'Rayza'}</span>
         <ChevronRight className="size-3.5 text-zinc-700" />
         <span className="truncate font-medium text-zinc-200">{nav?.label ?? ''}</span>
       </nav>

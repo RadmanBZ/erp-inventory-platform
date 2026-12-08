@@ -1,6 +1,6 @@
 'use client';
 
-import { PAYMENT_METHOD } from '@ledgr/shared';
+import { PAYMENT_METHOD } from '@rayza/shared';
 import { Ban, Download, Receipt, Undo2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';

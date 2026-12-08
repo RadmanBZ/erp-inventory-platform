@@ -6,7 +6,7 @@ import {
   lineTotals,
   SALES_ORDER_TRANSITIONS,
   type SalesOrderStatus,
-} from '@ledgr/shared';
+} from '@rayza/shared';
 import type {
   CreditNoteSchema,
   CustomerSchema,
@@ -15,7 +15,7 @@ import type {
   InvoiceFromOrderSchema,
   QuotationSchema,
   SalesOrderSchema,
-} from '@ledgr/shared';
+} from '@rayza/shared';
 import type { z } from 'zod';
 import { AuditService } from '../../common/audit/audit.service';
 import { badRequest, conflict, notFound } from '../../common/http/errors';

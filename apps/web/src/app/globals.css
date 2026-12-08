@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
-   Ledgr design tokens: matte black surfaces, matte crimson accent.
+   Rayza design tokens: matte black surfaces, matte crimson accent.
    ------------------------------------------------------------------ */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;

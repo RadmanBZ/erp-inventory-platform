@@ -6,7 +6,7 @@ import {
   InvoiceFromOrderSchema,
   QuotationSchema,
   SalesOrderSchema,
-} from '@ledgr/shared';
+} from '@rayza/shared';
 import type { Response } from 'express';
 import { z } from 'zod';
 import { RequirePermissions } from '../../common/auth/decorators';

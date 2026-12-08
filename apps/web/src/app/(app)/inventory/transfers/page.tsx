@@ -1,6 +1,6 @@
 'use client';
 
-import { TRANSFER_STATUS } from '@ledgr/shared';
+import { TRANSFER_STATUS } from '@rayza/shared';
 import { ArrowRight, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { DocList } from '@/components/docs/doc-list';

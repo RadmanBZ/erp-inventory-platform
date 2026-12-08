@@ -1,4 +1,4 @@
-import { formatCompact, formatMoney } from '@ledgr/shared';
+import { formatCompact, formatMoney } from '@rayza/shared';
 
 export { formatCompact, formatMoney };
 

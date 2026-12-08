@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import type { Permission } from '@ledgr/shared';
+import type { Permission } from '@rayza/shared';
 
 export interface AuthUser {
   id: string;

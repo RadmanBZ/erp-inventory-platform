@@ -1,6 +1,6 @@
 'use client';
 
-import { QUOTATION_STATUS } from '@ledgr/shared';
+import { QUOTATION_STATUS } from '@rayza/shared';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { DocList } from '@/components/docs/doc-list';

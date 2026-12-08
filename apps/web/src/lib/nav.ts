@@ -1,4 +1,4 @@
-import type { Permission } from '@ledgr/shared';
+import type { Permission } from '@rayza/shared';
 import {
   ArrowLeftRight,
   BadgeDollarSign,

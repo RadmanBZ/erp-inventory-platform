@@ -1,6 +1,6 @@
 'use client';
 
-import { PAYMENT_METHOD } from '@ledgr/shared';
+import { PAYMENT_METHOD } from '@rayza/shared';
 import { ArrowDownLeft, ArrowUpRight, Send } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';

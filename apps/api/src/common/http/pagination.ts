@@ -1,4 +1,4 @@
-import { ListQuerySchema, type ListQuery } from '@ledgr/shared';
+import { ListQuerySchema, type ListQuery } from '@rayza/shared';
 import { zod } from './zod';
 
 export const listQuery = () => zod(ListQuerySchema);

@@ -1,6 +1,6 @@
 'use client';
 
-import { PURCHASE_ORDER_STATUS } from '@ledgr/shared';
+import { PURCHASE_ORDER_STATUS } from '@rayza/shared';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { DocList } from '@/components/docs/doc-list';

@@ -11,7 +11,7 @@ The client is a browser app. Tokens in `localStorage` are readable by any inject
 - Refresh token: opaque random value, only its SHA-256 is stored. It rotates on every use; reusing an
   already-rotated token revokes the whole session family (token theft detection).
 - CSRF: `SameSite=Strict`, an `Origin` check on every state-changing request, and a double-submit
-  token (`ledgr_csrf` cookie echoed in `x-csrf-token`).
+  token (`rayza_csrf` cookie echoed in `x-csrf-token`).
 - Passwords: argon2id (OWASP parameters), a dummy hash on unknown emails so timing does not reveal
   which accounts exist, lockout after 5 failures in 15 minutes, rate limits on login.
 - The guard re-reads the user, role and permissions on each request (with a 10 s cache), so disabling a

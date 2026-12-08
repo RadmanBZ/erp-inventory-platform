@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { canTransition, dec, documentTotals, lineTotals, PURCHASE_ORDER_TRANSITIONS, type PurchaseOrderStatus } from '@ledgr/shared';
-import type { GoodsReceiptSchema, PurchaseOrderSchema, SupplierBillSchema, SupplierSchema } from '@ledgr/shared';
+import { canTransition, dec, documentTotals, lineTotals, PURCHASE_ORDER_TRANSITIONS, type PurchaseOrderStatus } from '@rayza/shared';
+import type { GoodsReceiptSchema, PurchaseOrderSchema, SupplierBillSchema, SupplierSchema } from '@rayza/shared';
 import type { z } from 'zod';
 import { AuditService } from '../../common/audit/audit.service';
 import { badRequest, conflict, notFound } from '../../common/http/errors';

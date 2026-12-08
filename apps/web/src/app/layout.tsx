@@ -6,7 +6,7 @@ import { QueryProvider } from '@/providers/query';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Ledgr ERP', template: '%s · Ledgr ERP' },
+  title: { default: 'Rayza ERP', template: '%s · Rayza ERP' },
   description: 'Inventory, purchasing, sales and VAT invoicing for wholesale and distribution.',
   robots: { index: false, follow: false },
 };

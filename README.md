@@ -1,4 +1,4 @@
-# Ledgr · Inventory & Distribution ERP
+# RAYZA · Inventory & Distribution ERP
 
 **A multi-warehouse ERP for wholesale and distribution businesses in Oman and the GCC.**
 Stock ledger, purchasing, sales, Oman VAT tax invoices, receivables and payables, reports,
@@ -18,6 +18,10 @@ from live data through read-only tools.
 
 ## Screens
 
+<p align="center"><img src="docs/media/0-hero.png" alt="RAYZA on laptop and phone" width="100%"></p>
+
+### Laptop
+
 | Dashboard | Sales order lifecycle |
 |---|---|
 | ![Dashboard](docs/media/1-dashboard.png) | ![Sales order](docs/media/2-sales-order.png) |
@@ -26,7 +30,11 @@ from live data through read-only tools.
 | **Ask your ERP (read-only AI tools)** | **Roles and permissions** |
 | ![Assistant](docs/media/5-assistant.png) | ![Roles](docs/media/6-roles.png) |
 
-<p align="center"><img src="docs/media/7-mobile.png" alt="Mobile: dashboard, order and module launcher" width="860"></p>
+### Phone
+
+Every screen is built mobile first: bottom tab bar, a full module launcher, card layouts instead of wide tables, and touch-sized sheets for receiving, delivering and taking payments.
+
+<p align="center"><img src="docs/media/7-mobile.png" alt="Mobile: dashboard, module launcher, AI assistant and tax invoice" width="100%"></p>
 
 ## What it does
 
@@ -100,7 +108,7 @@ Decisions are written up as ADRs in [`docs/adr`](docs/adr):
 ```bash
 docker compose up --build -d
 docker compose run --rm migrate pnpm db:seed   # optional: 13 months of demo data (~3 min)
-open http://localhost:3000                     # admin@ledgr.demo / Ledgr-Demo-2026
+open http://localhost:3000                     # admin@rayza.demo / Rayza-Demo-2026
 ```
 
 **Local development** (Node 22, pnpm 10, Postgres 16+):
@@ -108,7 +116,7 @@ open http://localhost:3000                     # admin@ledgr.demo / Ledgr-Demo-2
 ```bash
 pnpm install
 cp apps/api/.env.example apps/api/.env          # set DATABASE_URL
-pnpm --filter @ledgr/shared build
+pnpm --filter @rayza/shared build
 pnpm db:migrate && pnpm db:seed
 pnpm dev                                        # web :3000, api :4000
 ```
@@ -118,7 +126,7 @@ key it uses a deterministic router over the same tools. To sync orders to the CR
 and `CRM_API_TOKEN`.
 
 Demo users (all with the same password): `admin@`, `khalid@` (operations), `sara@` (sales),
-`ahmed@` (warehouse), `maryam@` (accountant), `auditor@` (viewer), all `@ledgr.demo`.
+`ahmed@` (warehouse), `maryam@` (accountant), `auditor@` (viewer), all `@rayza.demo`.
 
 ## Performance
 

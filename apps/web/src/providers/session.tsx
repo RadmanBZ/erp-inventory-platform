@@ -1,6 +1,6 @@
 'use client';
 
-import type { Permission } from '@ledgr/shared';
+import type { Permission } from '@rayza/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo } from 'react';

@@ -1,4 +1,4 @@
-import { dec, type Permission } from '@ledgr/shared';
+import { dec, type Permission } from '@rayza/shared';
 import type { PrismaService } from '../../common/prisma/prisma.service';
 
 /** JSON-schema subset understood by both Gemini function calling and the fake planner. */

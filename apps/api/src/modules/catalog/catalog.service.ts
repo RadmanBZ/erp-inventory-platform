@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { VAT_RATES, type VatCategory } from '@ledgr/shared';
-import type { CategorySchema, PriceListSchema, ProductSchema, UnitSchema } from '@ledgr/shared';
+import { VAT_RATES, type VatCategory } from '@rayza/shared';
+import type { CategorySchema, PriceListSchema, ProductSchema, UnitSchema } from '@rayza/shared';
 import type { z } from 'zod';
 import { AuditService } from '../../common/audit/audit.service';
 import { conflict, notFound } from '../../common/http/errors';

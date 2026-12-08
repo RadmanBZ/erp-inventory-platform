@@ -1,6 +1,6 @@
 'use client';
 
-import { MOVEMENT_TYPE } from '@ledgr/shared';
+import { MOVEMENT_TYPE } from '@rayza/shared';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { DataTable } from '@/components/ui/data-table';

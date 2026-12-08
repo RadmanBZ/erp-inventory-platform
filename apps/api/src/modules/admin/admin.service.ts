@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ALL_PERMISSIONS, type Permission } from '@ledgr/shared';
+import { ALL_PERMISSIONS, type Permission } from '@rayza/shared';
 import type { z } from 'zod';
-import type { CompanySettingsSchema, RoleSchema, UserCreateSchema, UserUpdateSchema } from '@ledgr/shared';
+import type { CompanySettingsSchema, RoleSchema, UserCreateSchema, UserUpdateSchema } from '@rayza/shared';
 import { AuditService } from '../../common/audit/audit.service';
 import { AuthGuard } from '../../common/auth/auth.guard';
 import { badRequest, conflict, notFound } from '../../common/http/errors';

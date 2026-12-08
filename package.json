@@ -9,7 +9,7 @@
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "db:migrate": "pnpm --filter @ledgr/api db:migrate",
-    "db:seed": "pnpm --filter @ledgr/api db:seed"
+    "db:migrate": "pnpm --filter @rayza/api db:migrate",
+    "db:seed": "pnpm --filter @rayza/api db:seed"
   }
 }
