@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Ledgr design tokens: matte black surfaces, matte crimson accent.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-ink-950: #070708;
+  --color-ink-900: #0c0c0e;
+  --color-ink-850: #111114;
+  --color-ink-800: #16161a;
+  --color-ink-700: #1e1e23;
+  --color-ink-600: #2a2a31;
+  --color-ink-500: #3a3a43;
+
+  --color-crimson-950: #2a070d;
+  --color-crimson-900: #430b16;
+  --color-crimson-800: #5e1020;
+  --color-crimson-700: #7a1629;
+  --color-crimson-600: #941c33;
+  --color-crimson-500: #ad2540;
+  --color-crimson-400: #c93a55;
+  --color-crimson-300: #e0657c;
+  --color-crimson-200: #f0a1ae;
+
+  --color-ember: #d9824a;
+  --color-success: #3fae84;
+  --color-warning: #d9a441;
+  --color-danger: #e0526a;
+  --color-info: #6b8fd6;
+
+  --radius-xl: 0.9rem;
+  --radius-2xl: 1.15rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-shimmer: shimmer 1.8s var(--ease-out-expo) infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 2.4s linear infinite;
+
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(2%, -3%, 0) scale(1.06); }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  html {
+    background: var(--color-ink-950);
+  }
+  body {
+    @apply min-h-dvh bg-ink-950 font-sans text-zinc-200 antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+  /* A barely-visible grain makes large dark areas read as matte instead of glossy. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background-image: var(--noise);
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-crimson-500) 55%, transparent);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-crimson-400);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+@utility btn {
+  @apply inline-flex h-9 select-none items-center justify-center gap-2 rounded-xl px-3.5 text-sm font-medium whitespace-nowrap transition-all duration-200 ease-out disabled:pointer-events-none disabled:opacity-50;
+}
+
+@layer components {
+  /* Matte glass surface with a hairline gradient border. */
+  .surface {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.028), rgb(255 255 255 / 0.008)),
+      var(--color-ink-900);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 1px 2px rgb(0 0 0 / 0.5),
+      0 12px 40px -18px rgb(0 0 0 / 0.8);
+  }
+  .surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      rgb(255 255 255 / 0.1),
+      rgb(255 255 255 / 0.03) 40%,
+      rgb(173 37 64 / 0.18)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Hero gradient: deep crimson mesh used on the main KPI and login. */
+  .surface-hero {
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgb(201 58 85 / 0.38), transparent 55%),
+      radial-gradient(90% 120% at 100% 100%, rgb(217 130 74 / 0.16), transparent 60%),
+      radial-gradient(80% 90% at 85% 10%, rgb(94 16 32 / 0.9), transparent 70%),
+      linear-gradient(160deg, #1a0a0f, #0c0c0e 70%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #fff 10%, var(--color-crimson-200) 55%, var(--color-ember));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    @apply btn text-white;
+    background: linear-gradient(180deg, var(--color-crimson-500), var(--color-crimson-700));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 0 0 1px rgb(122 22 41 / 0.9),
+      0 8px 24px -8px rgb(173 37 64 / 0.7);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.12);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 0 0 1px rgb(148 28 51 / 1),
+      0 10px 30px -8px rgb(201 58 85 / 0.75);
+  }
+  .btn-primary:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn-ghost {
+    @apply btn bg-white/[0.03] text-zinc-300 ring-1 ring-white/[0.07] ring-inset hover:bg-white/[0.06] hover:text-white;
+  }
+  .btn-danger {
+    @apply btn bg-danger/10 text-danger ring-1 ring-danger/30 ring-inset hover:bg-danger/20;
+  }
+
+  .field {
+    @apply h-10 w-full rounded-xl bg-ink-850 px-3 text-sm text-zinc-100 ring-1 ring-white/[0.07] transition placeholder:text-zinc-600 ring-inset outline-none hover:ring-white/[0.12] focus:bg-ink-800 focus:ring-crimson-500/70;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium tracking-wide text-zinc-400;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-white/[0.04];
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(201 58 85 / 0.08) 40%,
+      rgb(255 255 255 / 0.06) 50%,
+      transparent
+    );
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
