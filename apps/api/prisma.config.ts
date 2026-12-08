@@ -1,4 +1,4 @@
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
 
 // Node 22 reads .env natively; CI passes DATABASE_URL directly.
 try {
@@ -10,5 +10,7 @@ try {
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: { path: 'prisma/migrations', seed: 'pnpm run db:seed' },
-  datasource: { url: env('DATABASE_URL') },
+  // `prisma generate` (Docker build) needs no database, so a placeholder is fine there;
+  // migrate and seed always run with a real DATABASE_URL.
+  datasource: { url: process.env.DATABASE_URL ?? 'postgresql://build:build@localhost:5432/build' },
 });

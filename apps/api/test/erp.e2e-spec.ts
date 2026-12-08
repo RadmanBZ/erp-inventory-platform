@@ -80,7 +80,7 @@ describe('Ledgr API (e2e)', () => {
       ids.po = po.body.id;
       await admin.post(`/purchase-orders/${ids.po}/approve`).expect(201);
       const detail = (await admin.get(`/purchase-orders/${ids.po}`).expect(200)).body;
-      await admin.post('/goods-receipts', { purchaseOrderId: ids.po, lines: detail.lines.map((l: { id: string; quantity: string }) => ({ purchaseOrderLineId: l.id, quantity: l.productId === ids.rice ? '100' : l.quantity })) }).expect(201);
+      await admin.post('/goods-receipts', { purchaseOrderId: ids.po, lines: detail.lines.map((l: { id: string; productId: string; quantity: string }) => ({ purchaseOrderLineId: l.id, quantity: l.productId === ids.rice ? '100' : l.quantity })) }).expect(201);
 
       // Second order at a higher price moves the average: (100*8 + 100*10) / 200 = 9.000
       const po2 = (await admin.post('/purchase-orders', { supplierId: ids.supplier, warehouseId: ids.wh, orderDate: today(), lines: [{ productId: ids.rice, quantity: '100', unitPrice: '10.000' }] }).expect(201)).body;
