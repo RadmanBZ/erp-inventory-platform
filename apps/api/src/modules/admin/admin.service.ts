@@ -62,7 +62,9 @@ export class AdminService {
     const result = await this.prisma.tx(async (tx) => {
       const before = await tx.user.findUnique({ where: { id }, select: userSelect });
       if (!before) throw notFound('User');
-      const after = await tx.user.update({ where: { id }, data: input, select: userSelect });
+      // Re-enabling a user also clears a brute-force lockout.
+      const data = input.isActive ? { ...input, lockedUntil: null, failedLogins: 0 } : input;
+      const after = await tx.user.update({ where: { id }, data, select: userSelect });
       if (input.isActive === false) {
         await tx.session.updateMany({ where: { userId: id, revokedAt: null }, data: { revokedAt: new Date() } });
       }

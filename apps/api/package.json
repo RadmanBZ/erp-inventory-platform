@@ -7,7 +7,7 @@
     "dev": "prisma generate && nest start --watch",
     "start": "node dist/main.js",
     "typecheck": "prisma generate && tsc --noEmit",
-    "lint": "eslint src test",
+    "lint": "eslint src test prisma",
     "test": "jest --runInBand",
     "test:unit": "jest --runInBand src",
     "test:e2e": "jest --runInBand test",

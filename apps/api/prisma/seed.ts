@@ -37,7 +37,8 @@ const daysAgo = (n: number) => {
   d.setUTCDate(d.getUTCDate() - n);
   return d;
 };
-const DAYS = 125;
+// ~13 months so 12-month reports are full; SEED_DAYS shortens it for CI.
+const DAYS = Number(process.env.SEED_DAYS ?? 400);
 
 const CATEGORIES = ['Beverages', 'Dairy', 'Dry foods', 'Cleaning', 'Personal care', 'Snacks', 'Frozen'];
 const UNITS = [
@@ -272,7 +273,7 @@ async function main() {
   for (let d = DAYS; d >= 0; d--) {
     const date = daysAgo(d);
     const weekday = date.getUTCDay();
-    const growth = 1 + ((DAYS - d) / DAYS) * 0.9;
+    const growth = 0.55 + ((DAYS - d) / DAYS) * 0.95;
     const orders = Math.round((weekday === 5 ? 1 : weekday === 4 ? 3 : int(3, 5)) * growth);
 
     // Replenish every Sunday: one PO per supplier per warehouse that needs it.
@@ -317,7 +318,7 @@ async function main() {
             }),
           );
           const bill = await as('Accountant', () =>
-            purchasing.createBill({ purchaseOrderId: po.id, supplierReference: `${s.code.slice(4)}-${int(10000, 99999)}`, issueDate: date, dueDate: null }),
+            purchasing.createBill({ purchaseOrderId: po.id, supplierReference: `${s.code.slice(4)}-${po.number.slice(-5)}${int(10, 99)}`, issueDate: date, dueDate: null }),
           );
           if (d > 25 || (d > 8 && rand() < 0.4)) {
             await as('Accountant', () =>

@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import type { NextFunction, Request, Response } from 'express';
 import { AuditModule } from './common/audit/audit.module';
+import { IdempotencyInterceptor } from './common/http/idempotency.interceptor';
 import { ProblemFilter } from './common/http/problem.filter';
 import { RequestContext } from './common/http/request-context';
 import { SequenceModule } from './common/numbering/sequence.service';
@@ -57,6 +58,7 @@ import { SalesModule } from './modules/sales/sales.module';
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_FILTER, useClass: ProblemFilter },
+    { provide: APP_INTERCEPTOR, useClass: IdempotencyInterceptor },
   ],
 })
 export class AppModule implements NestModule {
