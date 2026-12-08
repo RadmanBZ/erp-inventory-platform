@@ -210,13 +210,20 @@ function DashboardBody({ data }: { data: DashboardData }) {
 
 function RevenueCard({ series }: { series: DashboardData['revenueSeries'] }) {
   const [range, setRange] = useState<'30' | '90'>('90');
-  const shown = useMemo(() => series.slice(-Number(range)), [series, range]);
-  const total = shown.reduce((s, p) => s + p.revenue, 0);
+  const total = useMemo(() => series.slice(-Number(range)).reduce((s, p) => s + p.revenue, 0), [series, range]);
+  // Daily sales swing with the working week; a trailing 7-day average shows the trend instead.
+  const shown = useMemo(() => {
+    const avg = series.map((p, i) => {
+      const w = series.slice(Math.max(0, i - 6), i + 1);
+      return { date: p.date, revenue: w.reduce((s, x) => s + x.revenue, 0) / w.length, cost: w.reduce((s, x) => s + x.cost, 0) / w.length };
+    });
+    return avg.slice(-Number(range));
+  }, [series, range]);
   return (
     <Card className="h-full">
       <CardHeader
         title="Revenue and cost of goods"
-        subtitle={`OMR ${formatCompact(total)} revenue in the last ${range} days`}
+        subtitle={`OMR ${formatCompact(total)} in the last ${range} days · 7-day average per day`}
         action={
           <Segmented
             value={range}
