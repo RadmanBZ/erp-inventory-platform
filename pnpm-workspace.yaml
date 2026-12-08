@@ -9,3 +9,7 @@ onlyBuiltDependencies:
   - "@nestjs/core"
   - sharp
   - unrs-resolver
+ignoredBuiltDependencies:
+  - "@google/genai"
+  - "@parcel/watcher"
+  - protobufjs
