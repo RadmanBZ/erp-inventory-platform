@@ -10,11 +10,11 @@ import { Topbar } from './topbar';
 const COLLAPSE_KEY = 'ledgr.sidebar.collapsed';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false);
+  // The shell only renders client-side (after the session loads), so reading storage here is safe.
+  const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && localStorage.getItem(COLLAPSE_KEY) === '1');
   const [palette, setPalette] = useState(false);
 
   useEffect(() => {
-    setCollapsed(localStorage.getItem(COLLAPSE_KEY) === '1');
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
