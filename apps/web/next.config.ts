@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const API_URL = process.env.API_URL ?? 'http://localhost:4000';
 const isDev = process.env.NODE_ENV !== 'production';
+/** Static live demo for GitHub Pages: no server, API answered from a recorded snapshot (src/lib/demo.ts). */
+const isDemo = process.env.NEXT_PUBLIC_DEMO === '1';
 
 /**
  * The browser only ever talks to this origin. `/api/*` is proxied to the NestJS service, so auth
@@ -46,4 +48,11 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+const demo: NextConfig = {
+  output: 'export',
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  trailingSlash: true,
+  images: { unoptimized: true },
+};
+
+export default isDemo ? { ...config, ...demo, headers: undefined, rewrites: undefined } : config;

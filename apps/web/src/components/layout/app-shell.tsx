@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { CommandPalette } from './command-palette';
+import { DemoBanner } from './demo-banner';
 import { MobileNav } from './mobile-nav';
 import { RouteProgress } from './route-progress';
 import { Sidebar } from './sidebar';
@@ -47,6 +48,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
       <Sidebar collapsed={collapsed} onToggle={toggle} />
       <div className="relative flex min-w-0 flex-1 flex-col">
+        <DemoBanner />
         <Topbar onOpenPalette={() => setPalette(true)} />
         <main className="mx-auto w-full max-w-[1500px] flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pb-10">
           {children}

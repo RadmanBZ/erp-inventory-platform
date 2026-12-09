@@ -8,7 +8,9 @@
     "start": "next start -p 3000",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "echo \"web: covered by e2e\""
+    "test": "echo \"web: covered by e2e\"",
+    "build:demo": "NEXT_PUBLIC_DEMO=1 next build",
+    "demo:record": "node scripts/demo-record.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.0",

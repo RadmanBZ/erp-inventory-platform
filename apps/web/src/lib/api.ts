@@ -21,6 +21,9 @@ export class ApiError extends Error {
   }
 }
 
+import { toast } from 'sonner';
+import { IS_DEMO, READ_ONLY_MSG, demoApi } from './demo';
+
 const BASE = '/api/v1';
 const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
@@ -66,6 +69,13 @@ function buildUrl(path: string, query?: Query) {
 
 export async function api<T>(path: string, opts: RequestOptions = {}, retried = false): Promise<T> {
   const method = opts.method ?? 'GET';
+  if (IS_DEMO) {
+    const url = buildUrl(path, opts.query).slice(BASE.length);
+    const r = await demoApi(method, url, opts.body);
+    if (r.detail === READ_ONLY_MSG) toast.info(READ_ONLY_MSG, { id: 'demo-read-only' });
+    if (r.status >= 400) throw new ApiError({ status: r.status, title: r.detail ?? 'Request failed', detail: r.detail });
+    return r.data as T;
+  }
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
   if (MUTATING.has(method)) headers['x-csrf-token'] = csrfToken();
@@ -97,6 +107,10 @@ export async function api<T>(path: string, opts: RequestOptions = {}, retried = 
 
 /** Download a binary (PDF/CSV) through the same auth path. */
 export async function download(path: string, filename: string) {
+  if (IS_DEMO) {
+    toast.info('PDF and CSV exports are rendered by the API, so they are not part of the static demo.');
+    return;
+  }
   let res = await fetch(buildUrl(path), { credentials: 'same-origin' });
   if (res.status === 401 && (await refreshSession())) {
     res = await fetch(buildUrl(path), { credentials: 'same-origin' });

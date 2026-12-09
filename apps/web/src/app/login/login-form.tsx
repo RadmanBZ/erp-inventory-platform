@@ -159,7 +159,7 @@ export function LoginForm() {
           {DEMO && (
             <div className="surface mt-6 p-4 text-xs text-zinc-400">
               <p className="mb-1 font-medium text-zinc-200">Demo workspace</p>
-              Pre-filled with the demo administrator. Data resets on every seed.
+              Pre-filled with the demo administrator. This live demo is a read-only snapshot recorded from the real API: browse everything, writes are disabled.
             </div>
           )}
           <p className="mt-8 flex items-center gap-1.5 text-xs text-zinc-600">

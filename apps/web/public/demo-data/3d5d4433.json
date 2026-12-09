@@ -1,0 +1,1 @@
+{"answer":"Last 30 days: revenue OMR 66,770.999, cost OMR 46,948.550, gross margin 29.7%, 117 invoices.","provider":"fake","tools":[{"name":"sales_summary","args":{}}],"visuals":[{"kind":"stat","label":"Revenue · last 30 days","value":"OMR 66,770.999","hint":"29.7% gross margin · 117 invoices"}],"ms":1}
