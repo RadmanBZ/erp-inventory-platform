@@ -1,5 +1,4 @@
 'use client';
-
 import { ArrowRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -11,6 +10,7 @@ import { useAction } from '@/hooks/use-action';
 import { useWarehouses } from '@/hooks/use-lookups';
 import { ApiError } from '@/lib/api';
 import type { DocRef } from '@/lib/types';
+import { t } from '@/lib/i18n';
 
 export default function NewTransferPage() {
   const router = useRouter();
@@ -20,7 +20,9 @@ export default function NewTransferPage() {
   const [note, setNote] = useState('');
   const [lines, setLines] = useState<EditableLine[]>([newLine()]);
   const create = useAction<unknown, DocRef>((body) => ({ path: '/transfers', body }), {
-    success: (r) => `Transfer ${r.number} created`,
+    success: (r) => t('Transfer {number} created', {
+      number: r.number
+    }),
     invalidate: ['/transfers'],
     onSuccess: (r) => router.push(`/inventory/transfers/${r.id}`),
   });
@@ -30,7 +32,7 @@ export default function NewTransferPage() {
 
   return (
     <>
-      <DetailHeader back={{ href: '/inventory/transfers', label: 'Transfers' }} eyebrow="New" title="Stock transfer" />
+      <DetailHeader back={{ href: '/inventory/transfers', label: t('Transfers') }} eyebrow={t('New')} title={t('Stock transfer')} />
       <form
         className="space-y-4"
         onSubmit={(e) => {
@@ -39,31 +41,31 @@ export default function NewTransferPage() {
         }}
       >
         <Card className="grid gap-4 p-5 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-          <Field label="From warehouse">
+          <Field label={t('From warehouse')}>
             <Select value={from} onChange={(e) => setFrom(e.target.value)} required>
-              <option value="">Select…</option>
+              <option value="">{t('Select…')}</option>
               {whs.data?.map((w) => <option key={w.id} value={w.id}>{w.code} · {w.name}</option>)}
             </Select>
           </Field>
-          <div className="hidden h-10 place-items-center sm:grid"><ArrowRight className="size-5 text-crimson-400" /></div>
-          <Field label="To warehouse" error={from && from === to ? { message: 'Pick a different warehouse' } : undefined}>
+          <div className="hidden h-10 place-items-center sm:grid"><ArrowRight className='size-5 text-crimson-400 rtl:-scale-x-100' /></div>
+          <Field label={t('To warehouse')} error={from && from === to ? { message: t('Pick a different warehouse') } : undefined}>
             <Select value={to} onChange={(e) => setTo(e.target.value)} required>
-              <option value="">Select…</option>
+              <option value="">{t('Select…')}</option>
               {whs.data?.map((w) => <option key={w.id} value={w.id}>{w.code} · {w.name}</option>)}
             </Select>
           </Field>
         </Card>
         <Card className="p-5">
-          <h3 className="mb-4 text-sm font-semibold text-zinc-100">Items</h3>
+          <h3 className="mb-4 text-sm font-semibold text-zinc-100">{t('Items')}</h3>
           <LineEditor lines={lines} onChange={setLines} showPrice={false} showDiscount={false} />
         </Card>
         <Card className="p-5">
-          <Field label="Note"><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional, e.g. driver or vehicle" /></Field>
+          <Field label={t('Note')}><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Optional, e.g. driver or vehicle')} /></Field>
         </Card>
         {err && <p className="text-sm text-danger">{err}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn-ghost" onClick={() => router.back()}>Cancel</button>
-          <button className="btn-primary" disabled={!ready || create.isPending}>{create.isPending ? 'Saving…' : 'Create draft'}</button>
+          <button type="button" className="btn-ghost" onClick={() => router.back()}>{t('Cancel')}</button>
+          <button className="btn-primary" disabled={!ready || create.isPending}>{create.isPending ? t('Saving…') : t('Create draft')}</button>
         </div>
       </form>
     </>

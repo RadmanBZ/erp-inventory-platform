@@ -1,5 +1,4 @@
 'use client';
-
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect } from 'react';
 import { Controller, useForm, type FieldValues, type Resolver } from 'react-hook-form';
@@ -9,6 +8,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { Spinner } from '@/components/ui/splash';
 import { useAction } from '@/hooks/use-action';
 import { cn } from '@/lib/cn';
+import { t, tr } from '@/lib/i18n';
 
 export interface FieldDef {
   name: string;
@@ -72,9 +72,11 @@ export function CrudSheet<T extends FieldValues>({
       description={description}
       footer={
         <>
-          <button className="btn-ghost" onClick={() => onOpenChange(false)}>Cancel</button>
+          <button className="btn-ghost" onClick={() => onOpenChange(false)}>{t('Cancel')}</button>
           <button className="btn-primary" disabled={save.isPending} onClick={form.handleSubmit((v) => save.mutate(v))}>
-            {save.isPending ? <Spinner /> : id ? 'Save changes' : `Create ${entity.toLowerCase()}`}
+            {save.isPending ? <Spinner /> : id ? t('Save changes') : t('Create {entity}', {
+              entity: entity.toLowerCase()
+            })}
           </button>
         </>
       }
@@ -85,24 +87,24 @@ export function CrudSheet<T extends FieldValues>({
           if (f.type === 'switch') {
             return (
               <div key={f.name} className="col-span-2">
-                <Controller control={form.control} name={f.name as never} render={({ field }) => <Switch label={f.label} checked={!!field.value} onChange={field.onChange} />} />
+                <Controller control={form.control} name={f.name as never} render={({ field }) => <Switch label={tr(f.label)} checked={!!field.value} onChange={field.onChange} />} />
               </div>
             );
           }
           return (
-            <Field key={f.name} label={f.label} hint={f.hint} error={errors[f.name]} className={cn(f.full || f.type === 'textarea' ? 'col-span-2' : 'col-span-2 sm:col-span-1')}>
+            <Field key={f.name} label={tr(f.label)} hint={tr(f.hint)} error={errors[f.name]} className={cn(f.full || f.type === 'textarea' ? 'col-span-2' : 'col-span-2 sm:col-span-1')}>
               {f.type === 'select' ? (
                 <Select {...reg}>
-                  {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  {f.options?.map((o) => <option key={o.value} value={o.value}>{tr(o.label)}</option>)}
                 </Select>
               ) : f.type === 'textarea' ? (
-                <Textarea {...reg} placeholder={f.placeholder} />
+                <Textarea {...reg} placeholder={tr(f.placeholder)} />
               ) : (
                 <Input
                   {...reg}
                   type={f.type === 'number' ? 'text' : (f.type ?? 'text')}
                   inputMode={f.type === 'number' ? 'decimal' : undefined}
-                  placeholder={f.placeholder}
+                  placeholder={tr(f.placeholder)}
                   autoFocus={i === 0}
                 />
               )}

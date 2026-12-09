@@ -28,6 +28,7 @@ import { useDashboard, type DashboardData } from '@/hooks/use-dashboard';
 import { cn } from '@/lib/cn';
 import { formatCompact, fmtQty, timeAgo } from '@/lib/format';
 import { useSession } from '@/providers/session';
+import { dateLocale, t } from '@/lib/i18n';
 
 const RevenueChart = dynamic(() => import('./revenue-chart'), { ssr: false, loading: () => <ChartSkeleton /> });
 const CategoryDonut = dynamic(() => import('./category-donut'), { ssr: false, loading: () => <ChartSkeleton /> });
@@ -45,26 +46,24 @@ export function DashboardView() {
   const { user } = useSession();
   const { data, isLoading } = useDashboard();
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const greeting = hour < 12 ? t('Good morning') : hour < 18 ? t('Good afternoon') : t('Good evening');
 
   return (
     <>
       <PageHeader
-        eyebrow={new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+        eyebrow={new Date().toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}
         title={
           <>
-            {greeting}, <span className="text-gradient">{user.name.split(' ')[0]}</span>
+            {greeting}{t(', ')}<span className="text-gradient">{user.name.split(' ')[0]}</span>
           </>
         }
-        description="Here is how stock, sales and cash are moving across your warehouses."
+        description={t('Here is how stock, sales and cash are moving across your warehouses.')}
         actions={
           <>
             <Link href="/goods-receipts" className="btn-ghost">
-              <PackagePlus className="size-4" /> Receive goods
-            </Link>
+              <PackagePlus className="size-4" /> {t('Receive goods')}</Link>
             <Link href="/sales-orders/new" className="btn-primary">
-              <Plus className="size-4" /> New sales order
-            </Link>
+              <Plus className="size-4" /> {t('New sales order')}</Link>
           </>
         }
       />
@@ -90,18 +89,18 @@ function DashboardBody({ data }: { data: DashboardData }) {
             <span className="flex items-center gap-2 text-xs font-medium text-crimson-100/80">
               <span className="grid size-7 place-items-center rounded-lg bg-white/10 ring-1 ring-white/15">
                 <TrendingUp className="size-3.5 text-white" />
-              </span>
-              Revenue · last 30 days
-            </span>
+              </span>{t('Revenue · last 30 days')}</span>
             <Delta value={delta} />
           </div>
           <div className="mt-4 flex items-end justify-between gap-4">
             <div>
               <p className="text-[30px] leading-none font-semibold tracking-tight text-white tabular-nums">
-                <span className="mr-1.5 text-base font-medium text-crimson-200/70">OMR</span>
+                <span className="me-1.5 text-base font-medium text-crimson-200/70">{t('OMR')}</span>
                 <AnimatedNumber value={revenue} />
               </p>
-              <p className="mt-2 text-xs text-crimson-100/60">vs OMR {formatCompact(prev)} the 30 days before</p>
+              <p className="mt-2 text-xs text-crimson-100/60">{t('vs OMR {formatCompact} the 30 days before', {
+                  formatCompact: formatCompact(prev)
+                })}</p>
             </div>
             <div className="h-14 w-28 shrink-0">
               <Sparkline data={last30.map((p) => p.revenue)} color="#f0a1ae" />
@@ -113,9 +112,11 @@ function DashboardBody({ data }: { data: DashboardData }) {
       <Kpi
         i={1}
         icon={Percent}
-        label="Gross margin"
+        label={t('Gross margin')}
         value={<AnimatedNumber value={margin * 100} format={(n) => `${n.toFixed(1)}%`} />}
-        sub={`OMR ${formatCompact(kpis.grossProfit30d)} gross profit`}
+        sub={t('OMR {formatCompact} gross profit', {
+          formatCompact: formatCompact(kpis.grossProfit30d)
+        })}
         spark={last30.map((p) => p.revenue - p.cost)}
         sparkColor="#00a888"
         className="col-span-2 md:col-span-1"
@@ -123,18 +124,22 @@ function DashboardBody({ data }: { data: DashboardData }) {
       <Kpi
         i={2}
         icon={Boxes}
-        label="Inventory value"
+        label={t('Inventory value')}
         value={<AnimatedNumber value={Number(kpis.inventoryValue)} format={(n) => `OMR ${formatCompact(n)}`} />}
-        sub={`${kpis.lowStockCount} SKUs below reorder point`}
+        sub={t('{lowStockCount} SKUs below reorder point', {
+          lowStockCount: kpis.lowStockCount
+        })}
         alert={kpis.lowStockCount > 0}
         href="/inventory?filter=low"
       />
       <Kpi
         i={3}
         icon={HandCoins}
-        label="Receivables open"
+        label={t('Receivables open')}
         value={<AnimatedNumber value={Number(kpis.receivablesOpen)} format={(n) => `OMR ${formatCompact(n)}`} />}
-        sub={`OMR ${formatCompact(kpis.receivablesOverdue)} overdue`}
+        sub={t('OMR {formatCompact} overdue', {
+          formatCompact: formatCompact(kpis.receivablesOverdue)
+        })}
         alert={Number(kpis.receivablesOverdue) > 0}
         href="/receivables"
       />
@@ -145,7 +150,7 @@ function DashboardBody({ data }: { data: DashboardData }) {
       </motion.div>
       <motion.div {...rise(5)} className="col-span-2 xl:col-span-4">
         <Card className="h-full">
-          <CardHeader title="Sales by category" subtitle="Net revenue, last 30 days" />
+          <CardHeader title={t('Sales by category')} subtitle={t('Net revenue, last 30 days')} />
           <CategoryDonut data={data.salesByCategory} />
         </Card>
       </motion.div>
@@ -154,9 +159,9 @@ function DashboardBody({ data }: { data: DashboardData }) {
       <motion.div {...rise(6)} className="col-span-2 md:col-span-1 xl:col-span-4">
         <Card className="h-full">
           <CardHeader
-            title="Top products"
-            subtitle="By revenue, last 30 days"
-            action={<Link href="/reports" className="text-xs text-crimson-300 hover:text-crimson-200">Reports</Link>}
+            title={t('Top products')}
+            subtitle={t('By revenue, last 30 days')}
+            action={<Link href="/reports" className="text-xs text-crimson-300 hover:text-crimson-200">{t('Reports')}</Link>}
           />
           <TopProducts rows={data.topProducts} />
         </Card>
@@ -164,8 +169,8 @@ function DashboardBody({ data }: { data: DashboardData }) {
       <motion.div {...rise(7)} className="col-span-2 md:col-span-1 xl:col-span-4">
         <Card className="h-full">
           <CardHeader
-            title="Low stock"
-            subtitle="Available below reorder point"
+            title={t('Low stock')}
+            subtitle={t('Available below reorder point')}
             action={<Badge tone="danger">{data.kpis.lowStockCount}</Badge>}
           />
           <LowStock rows={data.lowStock} />
@@ -173,7 +178,7 @@ function DashboardBody({ data }: { data: DashboardData }) {
       </motion.div>
       <motion.div {...rise(8)} className="col-span-2 xl:col-span-4">
         <Card className="h-full">
-          <CardHeader title="Receivables aging" subtitle="Unpaid invoices by days overdue" />
+          <CardHeader title={t('Receivables aging')} subtitle={t('Unpaid invoices by days overdue')} />
           <AgingChart data={data.receivablesAging} />
         </Card>
       </motion.div>
@@ -182,13 +187,14 @@ function DashboardBody({ data }: { data: DashboardData }) {
       <motion.div {...rise(9)} className="col-span-2 xl:col-span-5">
         <Card className="h-full">
           <CardHeader
-            title="Warehouses"
-            subtitle="Stock value at average cost"
+            title={t('Warehouses')}
+            subtitle={t('Stock value at average cost')}
             action={
               <span className="flex gap-1.5 text-xs text-zinc-500">
-                <ClipboardList className="size-3.5" /> {data.kpis.openSalesOrders} open SO ·{' '}
-                {data.kpis.openPurchaseOrders} open PO
-              </span>
+                <ClipboardList className="size-3.5" /> {data.kpis.openSalesOrders} {t('open SO ·')} 
+                  {t('{openPurchaseOrders} open PO', {
+                openPurchaseOrders: data.kpis.openPurchaseOrders
+              })}</span>
             }
           />
           <Warehouses rows={data.warehouses} />
@@ -197,9 +203,9 @@ function DashboardBody({ data }: { data: DashboardData }) {
       <motion.div {...rise(10)} className="col-span-2 xl:col-span-7">
         <Card className="h-full">
           <CardHeader
-            title="Recent activity"
-            subtitle="From the audit trail"
-            action={<Link href="/admin/audit" className="text-xs text-crimson-300 hover:text-crimson-200">View all</Link>}
+            title={t('Recent activity')}
+            subtitle={t('From the audit trail')}
+            action={<Link href="/admin/audit" className="text-xs text-crimson-300 hover:text-crimson-200">{t('View all')}</Link>}
           />
           <Activity rows={data.recentActivity} />
         </Card>
@@ -222,8 +228,11 @@ function RevenueCard({ series }: { series: DashboardData['revenueSeries'] }) {
   return (
     <Card className="h-full">
       <CardHeader
-        title="Revenue and cost of goods"
-        subtitle={`OMR ${formatCompact(total)} in the last ${range} days · 7-day average per day`}
+        title={t('Revenue and cost of goods')}
+        subtitle={t('OMR {formatCompact} in the last {range} days · 7-day average per day', {
+          formatCompact: formatCompact(total),
+          range
+        })}
         action={
           <Segmented
             value={range}
@@ -313,7 +322,7 @@ function Delta({ value }: { value: number }) {
 }
 
 function TopProducts({ rows }: { rows: DashboardData['topProducts'] }) {
-  if (!rows.length) return <Empty title="No sales yet" hint="Invoice a sales order to see your best sellers." />;
+  if (!rows.length) return <Empty title={t('No sales yet')} hint={t('Invoice a sales order to see your best sellers.')} />;
   const max = Math.max(...rows.map((r) => r.revenue));
   return (
     <ul className="space-y-3.5 p-5">
@@ -326,7 +335,7 @@ function TopProducts({ rows }: { rows: DashboardData['topProducts'] }) {
             </Link>
             <span className="shrink-0 font-mono text-xs text-zinc-400 tabular-nums">{omr(r.revenue)}</span>
           </div>
-          <div className="ml-6.5 h-1.5 overflow-hidden rounded-full bg-white/[0.04]">
+          <div className="ms-6.5 h-1.5 overflow-hidden rounded-full bg-white/[0.04]">
             <motion.div
               className="h-full rounded-full bg-gradient-to-r from-crimson-700 via-crimson-500 to-crimson-300"
               initial={{ width: 0 }}
@@ -341,7 +350,7 @@ function TopProducts({ rows }: { rows: DashboardData['topProducts'] }) {
 }
 
 function LowStock({ rows }: { rows: DashboardData['lowStock'] }) {
-  if (!rows.length) return <Empty icon={Boxes} title="All stocked up" hint="Nothing is below its reorder point." />;
+  if (!rows.length) return <Empty icon={Boxes} title={t('All stocked up')} hint={t('Nothing is below its reorder point.')} />;
   return (
     <ul className="divide-y divide-white/[0.04] px-2 py-2">
       {rows.map((r) => {
@@ -369,9 +378,11 @@ function LowStock({ rows }: { rows: DashboardData['lowStock'] }) {
                 {r.sku} · {r.warehouse}
               </p>
             </div>
-            <div className="text-right">
+            <div className="text-end">
               <p className="font-mono text-sm text-zinc-100 tabular-nums">{fmtQty(r.available)}</p>
-              <p className="text-[11px] text-zinc-600">min {fmtQty(r.reorderPoint)}</p>
+              <p className="text-[11px] text-zinc-600">{t('min {fmtQty}', {
+                  fmtQty: fmtQty(r.reorderPoint)
+                })}</p>
             </div>
           </li>
         );
@@ -389,7 +400,7 @@ function Warehouses({ rows }: { rows: DashboardData['warehouses'] }) {
           <motion.div
             key={r.id}
             title={`${r.name}: ${omr(r.value)}`}
-            className="h-full first:rounded-l-full last:rounded-r-full"
+            className="h-full first:rounded-s-full last:rounded-e-full"
             style={{ background: ['#d0435e', '#00a888', '#d28e05', '#338ced'][i % 4] }}
             initial={{ width: 0 }}
             animate={{ width: `${(r.value / total) * 100}%` }}
@@ -409,10 +420,12 @@ function Warehouses({ rows }: { rows: DashboardData['warehouses'] }) {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm text-zinc-200">{r.name}</p>
               <p className="text-[11px] text-zinc-500">
-                {r.code} · {r.skus} SKUs
-              </p>
+                {t('{code} · {skus} SKUs', {
+                  code: r.code,
+                  skus: r.skus
+                })}</p>
             </div>
-            <div className="text-right">
+            <div className="text-end">
               <p className="font-mono text-sm text-zinc-100 tabular-nums">{formatCompact(r.value)}</p>
               <p className="text-[11px] text-zinc-600">{((r.value / total) * 100).toFixed(0)}%</p>
             </div>
@@ -424,9 +437,9 @@ function Warehouses({ rows }: { rows: DashboardData['warehouses'] }) {
 }
 
 function Activity({ rows }: { rows: DashboardData['recentActivity'] }) {
-  if (!rows.length) return <Empty title="No activity yet" />;
+  if (!rows.length) return <Empty title={t('No activity yet')} />;
   return (
-    <ol className="relative space-y-1 p-5 before:absolute before:top-7 before:bottom-7 before:left-[33px] before:w-px before:bg-gradient-to-b before:from-crimson-500/50 before:to-transparent">
+    <ol className="relative space-y-1 p-5 before:absolute before:top-7 before:bottom-7 before:start-[33px] before:w-px before:bg-gradient-to-b before:from-crimson-500/50 before:to-transparent">
       {rows.map((r) => (
         <li key={r.id} className="relative flex items-start gap-3 rounded-xl px-2 py-2">
           <span className="relative z-10 mt-1 grid size-4 place-items-center rounded-full bg-ink-900 ring-2 ring-crimson-500/60">
@@ -435,7 +448,7 @@ function Activity({ rows }: { rows: DashboardData['recentActivity'] }) {
           <div className="min-w-0 flex-1">
             <p className="text-sm text-zinc-200">{r.summary}</p>
             <p className="mt-0.5 text-[11px] text-zinc-500">
-              {r.actor ?? 'System'} · {timeAgo(r.createdAt)}
+              {r.actor ?? t('System')} · {timeAgo(r.createdAt)}
             </p>
           </div>
           <Badge className="hidden sm:inline-flex">{r.entity}</Badge>
@@ -451,7 +464,7 @@ function ChartSkeleton() {
 
 function DashboardSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-12" aria-busy="true" aria-label="Loading dashboard">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-12" aria-busy="true" aria-label={t('Loading dashboard')}>
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="skeleton col-span-2 h-[150px] rounded-2xl md:col-span-1 xl:col-span-3" />
       ))}

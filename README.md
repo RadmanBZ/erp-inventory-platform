@@ -50,6 +50,7 @@ Every screen is built mobile first: bottom tab bar, a full module launcher, card
 | **Assistant** | "Which customers are overdue?" answered from live data through permission-filtered, read-only tools, with charts and tables |
 | **Admin** | Users, roles and a permission matrix (19 permissions, 6 system roles), hash-chained audit log with one-click verification, CRM integration outbox, company settings |
 | **UX** | 33 screens, command palette (⌘K), collapsible sidebar, bottom tab bar and module launcher on phones, skeleton loading everywhere, motion with reduced-motion support |
+| **Languages** | English and Persian (فارسی) with a full right-to-left layout on laptop and mobile, Vazirmatn font, one-tap EN / فا switch that remembers your choice, Western digits in both |
 
 ## Architecture
 
@@ -86,7 +87,8 @@ Decisions are written up as ADRs in [`docs/adr`](docs/adr):
 [auth and CSRF](docs/adr/0003-auth-sessions-csrf.md) ·
 [outbox](docs/adr/0004-outbox-crm-sync.md) ·
 [AI tools](docs/adr/0005-assistant-tool-port.md) ·
-[tax invoices](docs/adr/0006-tax-invoices-numbering.md)
+[tax invoices](docs/adr/0006-tax-invoices-numbering.md) ·
+[English + Persian RTL](docs/adr/0007-persian-rtl-i18n.md)
 
 ## Security
 

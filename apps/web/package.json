@@ -13,11 +13,12 @@
     "demo:record": "node scripts/demo-record.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
     "@hookform/resolvers": "^5.2.0",
-    "@rayza/shared": "workspace:*",
     "@radix-ui/react-dialog": "^1.1.0",
     "@radix-ui/react-dropdown-menu": "^2.1.0",
     "@radix-ui/react-tooltip": "^1.2.0",
+    "@rayza/shared": "workspace:*",
     "@tanstack/react-query": "^5.90.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

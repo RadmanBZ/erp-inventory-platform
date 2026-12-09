@@ -1,10 +1,10 @@
 'use client';
-
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { isRtl, t } from '@/lib/i18n';
 
 function useIsMobile() {
   const [mobile, setMobile] = useState(false);
@@ -52,15 +52,15 @@ export function Sheet({
             </Dialog.Overlay>
             <Dialog.Content asChild forceMount aria-describedby={undefined}>
               <motion.div
-                initial={mobile ? { y: '100%' } : { x: '100%' }}
+                initial={mobile ? { y: '100%' } : { x: isRtl() ? '-100%' : '100%' }}
                 animate={mobile ? { y: 0 } : { x: 0 }}
-                exit={mobile ? { y: '100%' } : { x: '100%' }}
+                exit={mobile ? { y: '100%' } : { x: isRtl() ? '-100%' : '100%' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 40 }}
                 className={cn(
                   'fixed z-50 flex flex-col border-white/[0.07] bg-ink-900 shadow-[0_0_80px_-10px_rgba(0,0,0,.9)]',
                   mobile
                     ? 'inset-x-0 bottom-0 max-h-[92dvh] rounded-t-3xl border-t'
-                    : cn('inset-y-0 right-0 w-full border-l', wide ? 'max-w-3xl' : 'max-w-lg'),
+                    : cn('inset-y-0 end-0 w-full border-s', wide ? 'max-w-3xl' : 'max-w-lg'),
                 )}
               >
                 <div
@@ -74,7 +74,7 @@ export function Sheet({
                     <Dialog.Title className="text-lg font-semibold text-white">{title}</Dialog.Title>
                     {description && <p className="mt-0.5 text-sm text-zinc-500">{description}</p>}
                   </div>
-                  <Dialog.Close className="grid size-8 place-items-center rounded-lg text-zinc-500 hover:bg-white/5 hover:text-white" aria-label="Close">
+                  <Dialog.Close className="grid size-8 place-items-center rounded-lg text-zinc-500 hover:bg-white/5 hover:text-white" aria-label={t('Close')}>
                     <X className="size-4" />
                   </Dialog.Close>
                 </div>
@@ -102,7 +102,7 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   body,
-  confirmLabel = 'Confirm',
+  confirmLabel,
   danger,
   onConfirm,
   busy,
@@ -130,9 +130,9 @@ export function ConfirmDialog({
           {body && <div className="mt-2 text-sm text-zinc-400">{body}</div>}
           {children}
           <div className="mt-6 flex justify-end gap-2">
-            <Dialog.Close className="btn-ghost">Cancel</Dialog.Close>
+            <Dialog.Close className="btn-ghost">{t('Cancel')}</Dialog.Close>
             <button className={danger ? 'btn-danger' : 'btn-primary'} onClick={onConfirm} disabled={busy}>
-              {confirmLabel}
+              {confirmLabel ?? t('Confirm')}
             </button>
           </div>
         </Dialog.Content>

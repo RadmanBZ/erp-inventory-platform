@@ -1,10 +1,10 @@
 'use client';
-
 import { useState } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Sector, Tooltip } from 'recharts';
 import { ChartTooltip } from '@/components/charts/chart-tooltip';
 import { SERIES } from '@/components/charts/palette';
 import { formatCompact } from '@/lib/format';
+import { t, tr } from '@/lib/i18n';
 
 /** More than five categories fold into "Other" so colours never repeat. */
 function fold(data: { name: string; value: number }[]) {
@@ -12,7 +12,7 @@ function fold(data: { name: string; value: number }[]) {
   if (sorted.length <= 6) return sorted;
   const head = sorted.slice(0, 5);
   const other = sorted.slice(5).reduce((s, d) => s + d.value, 0);
-  return [...head, { name: 'Other', value: other }];
+  return [...head, { name: t('Other'), value: other }];
 }
 
 export default function CategoryDonut({ data }: { data: { name: string; value: number }[] }) {
@@ -50,7 +50,7 @@ export default function CategoryDonut({ data }: { data: { name: string; value: n
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
           <div>
-            <p className="text-[11px] text-zinc-500">{focus?.name ?? 'Total'}</p>
+            <p className="text-[11px] text-zinc-500">{focus ? tr(focus.name) : t('Total')}</p>
             <p className="text-lg font-semibold text-white tabular-nums">{formatCompact(focus?.value ?? total)}</p>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function CategoryDonut({ data }: { data: { name: string; value: n
             className="flex items-center gap-2.5 rounded-lg px-2 py-1 text-xs transition hover:bg-white/[0.04]"
           >
             <span className="size-2.5 rounded-sm" style={{ background: SERIES[i] }} />
-            <span className="flex-1 truncate text-zinc-300">{r.name}</span>
+            <span className="flex-1 truncate text-zinc-300">{tr(r.name)}</span>
             <span className="font-mono text-zinc-400 tabular-nums">{total ? ((r.value / total) * 100).toFixed(0) : 0}%</span>
           </li>
         ))}

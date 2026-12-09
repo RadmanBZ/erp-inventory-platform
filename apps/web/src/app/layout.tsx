@@ -3,7 +3,9 @@ import { GeistSans } from 'geist/font/sans';
 import type { Metadata, Viewport } from 'next';
 import { Toaster } from 'sonner';
 import { QueryProvider } from '@/providers/query';
+import '@fontsource-variable/vazirmatn';
 import './globals.css';
+import { I18N_BOOT_SCRIPT, I18nProvider } from '@/lib/i18n';
 
 export const metadata: Metadata = {
   title: { default: 'Rayza ERP', template: '%s · Rayza ERP' },
@@ -20,9 +22,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" dir="ltr" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: I18N_BOOT_SCRIPT }} />
+      </head>
       <body>
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <I18nProvider>{children}</I18nProvider>
+        </QueryProvider>
         <Toaster
           theme="dark"
           position="top-right"

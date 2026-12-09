@@ -22,6 +22,7 @@ export class ApiError extends Error {
 }
 
 import { toast } from 'sonner';
+import { t, tr } from './i18n';
 import { IS_DEMO, READ_ONLY_MSG, demoApi } from './demo';
 
 const BASE = '/api/v1';
@@ -72,7 +73,7 @@ export async function api<T>(path: string, opts: RequestOptions = {}, retried = 
   if (IS_DEMO) {
     const url = buildUrl(path, opts.query).slice(BASE.length);
     const r = await demoApi(method, url, opts.body);
-    if (r.detail === READ_ONLY_MSG) toast.info(READ_ONLY_MSG, { id: 'demo-read-only' });
+    if (r.detail === READ_ONLY_MSG) toast.info(tr(READ_ONLY_MSG), { id: 'demo-read-only' });
     if (r.status >= 400) throw new ApiError({ status: r.status, title: r.detail ?? 'Request failed', detail: r.detail });
     return r.data as T;
   }
@@ -108,7 +109,7 @@ export async function api<T>(path: string, opts: RequestOptions = {}, retried = 
 /** Download a binary (PDF/CSV) through the same auth path. */
 export async function download(path: string, filename: string) {
   if (IS_DEMO) {
-    toast.info('PDF and CSV exports are rendered by the API, so they are not part of the static demo.');
+    toast.info(t('PDF and CSV exports are rendered by the API, so they are not part of the static demo.'));
     return;
   }
   let res = await fetch(buildUrl(path), { credentials: 'same-origin' });

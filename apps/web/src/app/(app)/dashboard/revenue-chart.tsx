@@ -1,18 +1,19 @@
 'use client';
 
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { dateLocale, t } from '@/lib/i18n';
 import { ChartTooltip } from '@/components/charts/chart-tooltip';
 import { AXIS, SERIES } from '@/components/charts/palette';
 import { formatCompact } from '@/lib/format';
 
-const fmtDay = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const fmtDay = (d: string) => new Date(d).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' });
 
 export default function RevenueChart({ data }: { data: { date: string; revenue: number; cost: number }[] }) {
   return (
     <div className="px-2 pt-4 pb-3">
       <div className="mb-2 flex gap-4 px-4 text-xs text-zinc-400">
-        <Legend color={SERIES[0]!} label="Revenue" />
-        <Legend color={SERIES[1]!} label="Cost of goods" />
+        <Legend color={SERIES[0]!} label={t('Revenue')} />
+        <Legend color={SERIES[1]!} label={t('Cost of goods')} />
       </div>
       <div className="h-[240px] sm:h-[330px]">
         <ResponsiveContainer width="100%" height="100%">
@@ -53,7 +54,7 @@ export default function RevenueChart({ data }: { data: { date: string; revenue: 
             <Area
               type="monotone"
               dataKey="cost"
-              name="Cost of goods"
+              name={t('Cost of goods')}
               stroke={SERIES[1]}
               strokeWidth={2}
               fill="url(#cost-fill)"
@@ -62,7 +63,7 @@ export default function RevenueChart({ data }: { data: { date: string; revenue: 
             <Area
               type="monotone"
               dataKey="revenue"
-              name="Revenue"
+              name={t('Revenue')}
               stroke={SERIES[0]}
               strokeWidth={2}
               fill="url(#rev-fill)"

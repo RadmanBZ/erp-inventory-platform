@@ -1,5 +1,4 @@
 'use client';
-
 import { Landmark } from 'lucide-react';
 import { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -11,6 +10,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Segmented } from '@/components/ui/segmented';
 import { useGet } from '@/hooks/use-list';
 import { formatCompact, formatMoney } from '@/lib/format';
+import { t, tr } from '@/lib/i18n';
 
 interface VatReturn {
   period: { from: string; to: string };
@@ -49,7 +49,9 @@ export default function VatPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Finance" title="VAT return" description="Oman VAT at 5%, computed from issued invoices, credit notes and supplier bills for the period." />
+      <PageHeader eyebrow={t('Finance')} title={t('VAT return')} description={t(
+        'Oman VAT at 5%, computed from issued invoices, credit notes and supplier bills for the period.'
+      )} />
       <Card className="mb-6 flex flex-col gap-4 p-5 lg:flex-row lg:items-end lg:justify-between">
         <Segmented
           value={preset}
@@ -61,27 +63,27 @@ export default function VatPage() {
           options={qs.map((q) => ({ value: q.value, label: q.label }))}
         />
         <div className="grid grid-cols-2 gap-3 sm:w-80">
-          <Field label="From"><Input type="date" value={range.from} onChange={(e) => { setPreset(''); setRange((r) => ({ ...r, from: e.target.value })); }} /></Field>
-          <Field label="To"><Input type="date" value={range.to} onChange={(e) => { setPreset(''); setRange((r) => ({ ...r, to: e.target.value })); }} /></Field>
+          <Field label={t('From')}><Input type="date" value={range.from} onChange={(e) => { setPreset(''); setRange((r) => ({ ...r, from: e.target.value })); }} /></Field>
+          <Field label={t('To')}><Input type="date" value={range.to} onChange={(e) => { setPreset(''); setRange((r) => ({ ...r, to: e.target.value })); }} /></Field>
         </div>
       </Card>
       <div className="grid gap-4 lg:grid-cols-5">
         <Card className={`surface-hero relative overflow-hidden p-6 lg:col-span-2 ${isFetching ? 'opacity-70' : ''} transition`}>
-          <Landmark className="absolute -right-4 -bottom-4 size-32 text-white/[0.04]" />
-          <p className="text-xs tracking-wider text-zinc-400 uppercase">{net >= 0 ? 'Net VAT payable' : 'Net VAT refundable'}</p>
+          <Landmark className="absolute -end-4 -bottom-4 size-32 text-white/[0.04]" />
+          <p className="text-xs tracking-wider text-zinc-400 uppercase">{net >= 0 ? t('Net VAT payable') : t('Net VAT refundable')}</p>
           <p className="text-gradient mt-2 text-4xl font-semibold tabular-nums">{data ? formatMoney(Math.abs(net)) : '—'}</p>
           <p className="mt-2 text-sm text-zinc-500">{data ? `${data.period.from} → ${data.period.to}` : ' '}</p>
           <dl className="mt-6 space-y-2 text-sm">
             {BOXES.map(([k, box, label]) => (
               <div key={k} className="flex items-baseline justify-between gap-3 border-t border-white/[0.05] pt-2">
-                <dt className="text-zinc-400"><span className="mr-2 font-mono text-[11px] text-crimson-300">{box}</span>{label}</dt>
+                <dt className="text-zinc-400"><span className="me-2 font-mono text-[11px] text-crimson-300">{box}</span>{tr(label)}</dt>
                 <dd className="tabular-nums text-zinc-100">{data ? formatMoney(data.boxes[k]) : '—'}</dd>
               </div>
             ))}
           </dl>
         </Card>
         <Card className="lg:col-span-3">
-          <CardHeader title="Output vs input VAT" subtitle="By month in the period" />
+          <CardHeader title={t('Output vs input VAT')} subtitle={t('By month in the period')} />
           <div className="h-[340px] px-2 pt-4 pb-3">
             <ResponsiveContainer>
               <BarChart data={data?.byMonth ?? []} barGap={2} barCategoryGap="28%">
@@ -90,8 +92,8 @@ export default function VatPage() {
                 <YAxis tickFormatter={(v: number) => formatCompact(v)} tick={AXIS.tick} axisLine={false} tickLine={false} width={44} />
                 <Tooltip cursor={{ fill: 'rgba(255,255,255,.03)' }} content={(p) => <ChartTooltip {...p} format={(v) => formatMoney(v)} />} />
                 <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: '#a1a1aa' }} />
-                <Bar dataKey="output" name="Output VAT" fill={SERIES[0]} radius={[4, 4, 0, 0]} />
-                <Bar dataKey="input" name="Input VAT" fill={SERIES[1]} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="output" name={t('Output VAT')} fill={SERIES[0]} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="input" name={t('Input VAT')} fill={SERIES[1]} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

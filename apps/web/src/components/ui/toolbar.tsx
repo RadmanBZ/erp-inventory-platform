@@ -1,15 +1,15 @@
 'use client';
-
 import { Search, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
 import { humanize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 export function SearchInput({
   value,
   onChange,
-  placeholder = 'Search…',
+  placeholder,
   className,
 }: {
   value: string;
@@ -19,16 +19,16 @@ export function SearchInput({
 }) {
   return (
     <div className={cn('relative w-full sm:w-72', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-600" />
+      <Search className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-zinc-600" />
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        aria-label={placeholder}
-        className="field pl-9"
+        placeholder={placeholder ?? t('Search…')}
+        aria-label={placeholder ?? t('Search…')}
+        className="field ps-9"
       />
       {value && (
-        <button onClick={() => onChange('')} className="absolute top-1/2 right-2.5 -translate-y-1/2 text-zinc-500 hover:text-white" aria-label="Clear search">
+        <button onClick={() => onChange('')} className="absolute top-1/2 end-2.5 -translate-y-1/2 text-zinc-500 hover:text-white" aria-label={t('Clear search')}>
           <X className="size-4" />
         </button>
       )}
@@ -67,7 +67,7 @@ export function FilterChips({
               transition={{ type: 'spring', stiffness: 500, damping: 38 }}
             />
           )}
-          <span className="relative">{o ? humanize(o) : 'All'}</span>
+          <span className="relative">{o ? humanize(o) : t('All')}</span>
         </button>
       ))}
     </div>

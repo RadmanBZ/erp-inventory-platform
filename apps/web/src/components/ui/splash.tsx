@@ -1,9 +1,9 @@
 'use client';
-
 import { motion } from 'motion/react';
+import { t } from '@/lib/i18n';
 
 /** Full-screen brand loader shown while the session boots. */
-export function Splash({ label = 'Preparing your workspace' }: { label?: string }) {
+export function Splash({ label }: { label?: string }) {
   return (
     <div className="fixed inset-0 z-50 grid place-items-center overflow-hidden bg-ink-950">
       <div
@@ -55,10 +55,9 @@ export function Splash({ label = 'Preparing your workspace' }: { label?: string 
           transition={{ delay: 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center"
         >
-          <p className="text-lg font-bold tracking-[0.14em] text-white">
-            RAYZA<span className="text-crimson-400">.</span>
+          <p className="text-lg font-bold tracking-[0.14em] text-white">{t('RAYZA')}<span className="text-crimson-400">.</span>
           </p>
-          <p className="mt-1 text-xs tracking-[0.2em] text-zinc-500 uppercase">{label}</p>
+          <p className="mt-1 text-xs tracking-[0.2em] text-zinc-500 uppercase">{label ?? t('Preparing your workspace')}</p>
         </motion.div>
       </div>
     </div>

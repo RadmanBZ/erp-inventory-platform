@@ -1,11 +1,11 @@
 'use client';
-
 import { documentTotals, lineTotals, VAT_RATES, type VatCategory } from '@rayza/shared';
 import { Plus, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { formatMoney } from '@/lib/format';
 import type { Product } from '@/lib/types';
 import { ProductPicker } from './product-picker';
+import { t, tr } from '@/lib/i18n';
 
 export interface EditableLine {
   key: string;
@@ -42,17 +42,17 @@ export function LineEditor({
   return (
     <div>
       <div className="hidden grid-cols-[minmax(0,1fr)_90px_110px_80px_110px_36px] gap-2 px-1 pb-2 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase md:grid">
-        <span>Product</span>
-        <span className="text-right">Qty</span>
-        {showPrice ? <span className="text-right">Unit price</span> : <span />}
-        {showDiscount ? <span className="text-right">Disc %</span> : <span />}
-        {showPrice ? <span className="text-right">Net</span> : <span />}
+        <span>{t('Product')}</span>
+        <span className="text-end">{t('Qty')}</span>
+        {showPrice ? <span className="text-end">{t('Unit price')}</span> : <span />}
+        {showDiscount ? <span className="text-end">{t('Disc %')}</span> : <span />}
+        {showPrice ? <span className="text-end">{t('Net')}</span> : <span />}
         <span />
       </div>
       <ul className="space-y-2">
         <AnimatePresence initial={false}>
           {lines.map((l) => {
-            const t = l.productId ? lineTotals(l) : null;
+            const tx = l.productId ? lineTotals(l) : null;
             return (
               <motion.li
                 key={l.key}
@@ -76,21 +76,21 @@ export function LineEditor({
                     }
                   />
                 </div>
-                <input aria-label="Quantity" className="field text-right" inputMode="decimal" value={l.quantity} onChange={(e) => set(l.key, { quantity: e.target.value })} />
+                <input aria-label={t('Quantity')} className="field text-end" inputMode="decimal" value={l.quantity} onChange={(e) => set(l.key, { quantity: e.target.value })} />
                 {showPrice ? (
-                  <input aria-label="Unit price" className="field text-right" inputMode="decimal" value={l.unitPrice} onChange={(e) => set(l.key, { unitPrice: e.target.value })} />
+                  <input aria-label={t('Unit price')} className="field text-end" inputMode="decimal" value={l.unitPrice} onChange={(e) => set(l.key, { unitPrice: e.target.value })} />
                 ) : <span className="hidden md:block" />}
                 {showDiscount ? (
-                  <input aria-label="Discount percent" className="field text-right" inputMode="decimal" value={l.discountPct} onChange={(e) => set(l.key, { discountPct: e.target.value })} />
+                  <input aria-label={t('Discount percent')} className="field text-end" inputMode="decimal" value={l.discountPct} onChange={(e) => set(l.key, { discountPct: e.target.value })} />
                 ) : <span className="hidden md:block" />}
                 {showPrice ? (
-                  <span className="flex h-10 items-center justify-end text-sm text-zinc-200 tabular-nums">{t ? formatMoney(t.net) : '—'}</span>
+                  <span className="flex h-10 items-center justify-end text-sm text-zinc-200 tabular-nums">{tx ? formatMoney(tx.net) : '—'}</span>
                 ) : <span className="hidden md:block" />}
                 <button
                   type="button"
                   onClick={() => onChange(lines.length > 1 ? lines.filter((x) => x.key !== l.key) : [newLine()])}
                   className="grid h-10 place-items-center rounded-lg text-zinc-600 hover:bg-danger/10 hover:text-danger"
-                  aria-label="Remove line"
+                  aria-label={t('Remove line')}
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -100,12 +100,11 @@ export function LineEditor({
         </AnimatePresence>
       </ul>
       <button type="button" className="btn-ghost mt-3 h-8 text-xs" onClick={() => onChange([...lines, newLine()])}>
-        <Plus className="size-3.5" /> Add line
-      </button>
+        <Plus className="size-3.5" /> {t('Add line')}</button>
       {showPrice && (
-        <div className="mt-5 ml-auto max-w-xs space-y-1.5 rounded-xl bg-white/[0.02] p-4 text-sm ring-1 ring-white/[0.05]">
+        <div className="mt-5 ms-auto max-w-xs space-y-1.5 rounded-xl bg-white/[0.02] p-4 text-sm ring-1 ring-white/[0.05]">
           <Row k="Subtotal" v={formatMoney(totals.subtotal)} />
-          {totals.vatBreakdown.map((b) => <Row key={b.rate} k={`VAT ${Number(b.rate)}%`} v={formatMoney(b.vat)} muted />)}
+          {totals.vatBreakdown.map((b) => <Row key={b.rate} k={t('VAT {rate}%', { rate: Number(b.rate) })} v={formatMoney(b.vat)} muted />)}
           <div className="my-2 h-px bg-white/[0.06]" />
           <Row k="Total" v={formatMoney(totals.total)} strong />
         </div>
@@ -117,7 +116,7 @@ export function LineEditor({
 function Row({ k, v, muted, strong }: { k: string; v: string; muted?: boolean; strong?: boolean }) {
   return (
     <div className="flex justify-between">
-      <span className={muted ? 'text-zinc-500' : 'text-zinc-400'}>{k}</span>
+      <span className={muted ? 'text-zinc-500' : 'text-zinc-400'}>{tr(k)}</span>
       <span className={strong ? 'text-base font-semibold text-white tabular-nums' : 'text-zinc-200 tabular-nums'}>{v}</span>
     </div>
   );

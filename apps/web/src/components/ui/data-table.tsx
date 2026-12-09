@@ -1,5 +1,4 @@
 'use client';
-
 import { ArrowDown, ArrowUp, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
@@ -8,6 +7,7 @@ import { useMemo, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { Spinner } from './splash';
 import { Empty } from './empty';
+import { t, tr } from '@/lib/i18n';
 
 export interface Column<T> {
   key: string;
@@ -59,12 +59,12 @@ export function DataTable<T>({ rows, columns, rowKey, loading, href, onRowClick,
   }, [rows, sort, columns]);
 
   if (loading && !rows) return <TableSkeleton cols={columns.length} />;
-  if (!sorted?.length) return <div className="surface"><Empty title={empty?.title ?? 'Nothing here yet'} hint={empty?.hint} action={empty?.action} /></div>;
+  if (!sorted?.length) return <div className="surface"><Empty title={empty?.title ?? t('Nothing here yet')} hint={tr(empty?.hint)} action={empty?.action} /></div>;
 
   const Row = ({ r, children, className }: { r: T; children: React.ReactNode; className: string }) => {
     const to = href?.(r);
     if (to) return <Link href={to} className={className}>{children}</Link>;
-    if (onRowClick) return <button type="button" onClick={() => onRowClick(r)} className={cn(className, 'w-full text-left')}>{children}</button>;
+    if (onRowClick) return <button type="button" onClick={() => onRowClick(r)} className={cn(className, 'w-full text-start')}>{children}</button>;
     return <div className={className}>{children}</div>;
   };
 
@@ -75,14 +75,14 @@ export function DataTable<T>({ rows, columns, rowKey, loading, href, onRowClick,
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-left">
+              <tr className="border-b border-white/[0.06] text-start">
                 {columns.map((c) => (
                   <th
                     key={c.key}
                     scope="col"
                     className={cn(
-                      'h-11 px-4 text-[11px] font-semibold tracking-wider whitespace-nowrap text-zinc-500 uppercase first:pl-5 last:pr-5',
-                      c.align === 'right' && 'text-right',
+                      'h-11 px-4 text-[11px] font-semibold tracking-wider whitespace-nowrap text-zinc-500 uppercase first:ps-5 last:pe-5',
+                      c.align === 'right' && 'text-end',
                       c.align === 'center' && 'text-center',
                     )}
                   >
@@ -91,7 +91,7 @@ export function DataTable<T>({ rows, columns, rowKey, loading, href, onRowClick,
                         className="inline-flex items-center gap-1 uppercase hover:text-zinc-300"
                         onClick={() => setSort((s) => (s?.key === c.key ? { key: c.key, dir: s.dir === 1 ? -1 : 1 } : { key: c.key, dir: -1 }))}
                       >
-                        {c.header}
+                        {tr(c.header)}
                         {sort?.key === c.key && (sort.dir === 1 ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
                       </button>
                     ) : (
@@ -120,8 +120,8 @@ export function DataTable<T>({ rows, columns, rowKey, loading, href, onRowClick,
                       <td
                         key={c.key}
                         className={cn(
-                          'h-12 px-4 whitespace-nowrap text-zinc-300 first:pl-5 last:pr-5',
-                          c.align === 'right' && 'text-right tabular-nums',
+                          'h-12 px-4 whitespace-nowrap text-zinc-300 first:ps-5 last:pe-5',
+                          c.align === 'right' && 'text-end tabular-nums',
                           c.align === 'center' && 'text-center',
                           c.className,
                         )}
@@ -161,8 +161,8 @@ export function DataTable<T>({ rows, columns, rowKey, loading, href, onRowClick,
                 </div>
                 {mobile.subtitle && <p className="mt-0.5 truncate text-xs text-zinc-500">{mobile.subtitle(r)}</p>}
               </div>
-              {mobile.trailing && <div className="shrink-0 text-right text-sm text-zinc-200 tabular-nums">{mobile.trailing(r)}</div>}
-              {(href || onRowClick) && <ChevronRight className="size-4 shrink-0 text-zinc-600" />}
+              {mobile.trailing && <div className="shrink-0 text-end text-sm text-zinc-200 tabular-nums">{mobile.trailing(r)}</div>}
+              {(href || onRowClick) && <ChevronRight className='size-4 shrink-0 text-zinc-600 rtl:-scale-x-100' />}
             </Row>
           </motion.li>
         ))}
@@ -171,7 +171,7 @@ export function DataTable<T>({ rows, columns, rowKey, loading, href, onRowClick,
       {hasMore && (
         <div className="mt-4 flex justify-center">
           <button className="btn-ghost" onClick={onLoadMore} disabled={loadingMore}>
-            {loadingMore ? <Spinner /> : 'Load more'}
+            {loadingMore ? <Spinner /> : t('Load more')}
           </button>
         </div>
       )}
@@ -181,7 +181,7 @@ export function DataTable<T>({ rows, columns, rowKey, loading, href, onRowClick,
 
 export function TableSkeleton({ cols = 5, rows = 8 }: { cols?: number; rows?: number }) {
   return (
-    <div className="surface overflow-hidden p-2" aria-busy="true" aria-label="Loading">
+    <div className="surface overflow-hidden p-2" aria-busy="true" aria-label={t('Loading')}>
       {Array.from({ length: rows }).map((_, r) => (
         <div key={r} className="flex items-center gap-4 px-3 py-3.5" style={{ opacity: 1 - r * 0.09 }}>
           {Array.from({ length: Math.min(cols, 6) }).map((__, c) => (

@@ -1,5 +1,4 @@
 'use client';
-
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { LineEditor, newLine, toPayload, type EditableLine } from '@/components/forms/line-editor';
@@ -10,6 +9,7 @@ import { useAction } from '@/hooks/use-action';
 import { useWarehouses } from '@/hooks/use-lookups';
 import { api, ApiError } from '@/lib/api';
 import type { DocRef, Party, Product } from '@/lib/types';
+import { t, tr } from '@/lib/i18n';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const plusDays = (d: number) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
@@ -66,7 +66,10 @@ export function DocForm(cfg: DocFormConfig) {
   }, [lines, partyId, cfg.customerPricing]);
 
   const create = useAction<unknown, DocRef>((body) => ({ path: cfg.path, body }), {
-    success: (r) => `${cfg.kind} ${r.number} created`,
+    success: (r) => t('{kind} {number} created', {
+      kind: cfg.kind,
+      number: r.number
+    }),
     invalidate: cfg.invalidate,
     onSuccess: (r) => router.push(cfg.detailHref(r.id)),
   });
@@ -77,7 +80,7 @@ export function DocForm(cfg: DocFormConfig) {
 
   return (
     <>
-      <DetailHeader back={cfg.back} eyebrow="New" title={cfg.kind} />
+      <DetailHeader back={cfg.back} eyebrow={t('New')} title={tr(cfg.kind)} />
       <form
         className="space-y-4"
         onSubmit={(e) => {
@@ -93,36 +96,36 @@ export function DocForm(cfg: DocFormConfig) {
         }}
       >
         <Card className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
-          <Field label={cfg.partyLabel} className="sm:col-span-2" hint={party ? `Net ${party.paymentTermsDays} days${party.priceList ? ` · ${party.priceList.name}` : ''}` : undefined}>
+          <Field label={tr(cfg.partyLabel)} className="sm:col-span-2" hint={party ? t('Net {days} days', { days: party.paymentTermsDays }) + (party.priceList ? ` · ${party.priceList.name}` : '') : undefined}>
             <Select value={partyId} onChange={(e) => setPartyId(e.target.value)} required>
-              <option value="">Select…</option>
+              <option value="">{t('Select…')}</option>
               {cfg.parties?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </Select>
           </Field>
           {cfg.warehouse && (
-            <Field label="Warehouse">
+            <Field label={t('Warehouse')}>
               <Select value={warehouseId} onChange={(e) => setWarehouseId(e.target.value)}>
                 {whs.data?.map((w) => <option key={w.id} value={w.id}>{w.code} · {w.name}</option>)}
               </Select>
             </Field>
           )}
           {cfg.dates.map((d) => (
-            <Field key={d.key} label={d.label}>
+            <Field key={d.key} label={tr(d.label)}>
               <Input type="date" value={dates[d.key]} required={d.required} onChange={(e) => setDates((s) => ({ ...s, [d.key]: e.target.value }))} />
             </Field>
           ))}
         </Card>
         <Card className="p-5">
-          <h3 className="mb-4 text-sm font-semibold text-zinc-100">Lines</h3>
+          <h3 className="mb-4 text-sm font-semibold text-zinc-100">{t('Lines')}</h3>
           <LineEditor lines={lines} onChange={setLines} priceOf={cfg.priceOf} showDiscount={cfg.showDiscount !== false} />
         </Card>
         <Card className="p-5">
-          <Field label="Notes"><Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Shown on the document" /></Field>
+          <Field label={t('Notes')}><Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t('Shown on the document')} /></Field>
         </Card>
         {err && <p className="text-sm text-danger" role="alert">{err}</p>}
         <div className="sticky bottom-20 z-10 flex justify-end gap-2 lg:bottom-4">
-          <button type="button" className="btn-ghost bg-ink-900/90 backdrop-blur" onClick={() => router.back()}>Cancel</button>
-          <button className="btn-primary" disabled={!ready || create.isPending}>{create.isPending ? 'Saving…' : cfg.submitLabel}</button>
+          <button type="button" className="btn-ghost bg-ink-900/90 backdrop-blur" onClick={() => router.back()}>{t('Cancel')}</button>
+          <button className="btn-primary" disabled={!ready || create.isPending}>{create.isPending ? t('Saving…') : cfg.submitLabel}</button>
         </div>
       </form>
     </>

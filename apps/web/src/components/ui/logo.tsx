@@ -1,5 +1,8 @@
+'use client';
+
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
 /** Rayza mark: three ledger bars rising inside a rounded crimson tile. */
 export function LogoMark({ className }: { className?: string }) {
@@ -31,11 +34,10 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
-    <span className={cn('flex items-center gap-2.5', className)}>
+    <span dir="ltr" className={cn('flex items-center gap-2.5', className)}>
       <LogoMark />
       {!compact && (
-        <span className="text-[16px] font-bold tracking-[0.14em] text-white">
-          RAYZA<span className="text-crimson-400">.</span>
+        <span className="text-[16px] font-bold tracking-[0.14em] text-white">{t('RAYZA')}<span className="text-crimson-400">.</span>
         </span>
       )}
     </span>

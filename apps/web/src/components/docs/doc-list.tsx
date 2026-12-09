@@ -5,6 +5,7 @@ import { DataTable, type Column, type MobileSpec } from '@/components/ui/data-ta
 import { PageHeader } from '@/components/ui/page-header';
 import { FilterChips, SearchInput, Toolbar } from '@/components/ui/toolbar';
 import { useList } from '@/hooks/use-list';
+import { t } from '@/lib/i18n';
 
 /**
  * The shape every document register shares: header, search, status chips and an
@@ -22,7 +23,7 @@ export function DocList<T>({
   mobile,
   href,
   rowKey,
-  searchPlaceholder = 'Search number or party',
+  searchPlaceholder,
   empty,
   filters,
   children,
@@ -54,7 +55,7 @@ export function DocList<T>({
       {children}
       <Toolbar>
         <div className="flex flex-1 flex-col gap-3 sm:flex-row">
-          <SearchInput value={q} onChange={setQ} placeholder={searchPlaceholder} />
+          <SearchInput value={q} onChange={setQ} placeholder={searchPlaceholder ?? t('Search number or party')} />
           {filters}
         </div>
       </Toolbar>

@@ -1,8 +1,8 @@
 'use client';
-
 import { forwardRef } from 'react';
 import type { FieldError } from 'react-hook-form';
 import { cn } from '@/lib/cn';
+import { tr } from '@/lib/i18n';
 
 export function Field({
   label,
@@ -22,7 +22,7 @@ export function Field({
       <label className="label">{label}</label>
       {children}
       {error?.message ? (
-        <p className="mt-1 text-xs text-danger">{error.message}</p>
+        <p className="mt-1 text-xs text-danger">{tr(error.message)}</p>
       ) : hint ? (
         <p className="mt-1 text-xs text-zinc-600">{hint}</p>
       ) : null}
@@ -51,7 +51,7 @@ export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<H
     <select
       ref={ref}
       className={cn(
-        'field appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2371717a%27 stroke-width=%272%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E")] bg-[length:14px] bg-[right_12px_center] bg-no-repeat pr-9',
+        'field appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2371717a%27 stroke-width=%272%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E")] bg-[length:14px] bg-[right_12px_center] bg-no-repeat pe-9',
         className,
       )}
       {...props}
@@ -85,8 +85,8 @@ export function Switch({
       >
         <span
           className={cn(
-            'absolute top-1 left-1 size-4 rounded-full bg-white shadow transition-transform',
-            checked && 'translate-x-4',
+            'absolute top-1 start-1 size-4 rounded-full bg-white shadow transition-transform',
+            checked && 'translate-x-4 rtl:-translate-x-4',
           )}
         />
       </button>

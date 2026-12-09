@@ -1,8 +1,8 @@
 'use client';
-
 import { motion } from 'motion/react';
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
+import { tr } from '@/lib/i18n';
 
 export function Segmented<T extends string>({
   value,
@@ -39,7 +39,7 @@ export function Segmented<T extends string>({
               transition={{ type: 'spring', stiffness: 500, damping: 36 }}
             />
           )}
-          <span className="relative">{o.label}</span>
+          <span className="relative">{tr(o.label)}</span>
         </button>
       ))}
     </div>

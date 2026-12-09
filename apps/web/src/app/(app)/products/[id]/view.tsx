@@ -1,6 +1,7 @@
 'use client';
 
 import { Boxes, Coins, Pencil, Percent, TrendingUp } from 'lucide-react';
+import { dateLocale, t, tr } from '@/lib/i18n';
 import { use, useState } from 'react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts';
 import { ChartTooltip } from '@/components/charts/chart-tooltip';
@@ -43,88 +44,99 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <DetailHeader
-        back={{ href: '/products', label: 'Products' }}
-        eyebrow={p.category?.name ?? 'Uncategorised'}
+        back={{ href: '/products', label: t('Products') }}
+        eyebrow={p.category?.name ?? t('Uncategorised')}
         title={p.name}
-        badge={<Badge tone={p.isActive ? 'success' : 'neutral'} dot>{p.isActive ? 'Active' : 'Inactive'}</Badge>}
+        badge={<Badge tone={p.isActive ? 'success' : 'neutral'} dot>{p.isActive ? t('Active') : t('Inactive')}</Badge>}
         meta={
           <>
             <span className="font-mono">{p.sku}</span>
             {p.barcode && <span className="font-mono">{p.barcode}</span>}
-            <span>{p.unit.name}</span>
+            <span>{tr(p.unit.name)}</span>
           </>
         }
-        actions={can('catalog.write') && <button className="btn-ghost" onClick={() => setEdit(true)}><Pencil className="size-4" /> Edit</button>}
+        actions={can('catalog.write') && <button className="btn-ghost" onClick={() => setEdit(true)}><Pencil className="size-4" /> {t('Edit')}</button>}
       />
       <StatGrid>
-        <StatCard i={0} hero icon={Boxes} label="On hand" value={`${fmtQty(onHand)} ${p.unit.code}`} hint={`${fmtQty(onHand - reserved)} available · ${fmtQty(reserved)} reserved`} tone={onHand - reserved < Number(p.reorderPoint) ? 'warning' : 'neutral'} />
-        <StatCard i={1} icon={Coins} label="Stock value" value={formatMoney(value)} hint="At moving average cost" />
-        <StatCard i={2} icon={Percent} label="List margin" value={`${(margin * 100).toFixed(1)}%`} hint={`${formatMoney(p.salePrice)} sale · ${formatMoney(p.costPrice)} cost`} />
-        <StatCard i={3} icon={TrendingUp} label="Revenue (12 mo)" value={formatMoney(revenue12)} hint={`${fmtQty(p.sales.reduce((s, m) => s + Number(m.quantity), 0))} units sold`} />
+        <StatCard i={0} hero icon={Boxes} label={t('On hand')} value={`${fmtQty(onHand)} ${p.unit.code}`} hint={t('{fmtQty} available · {fmtQty2} reserved', {
+          fmtQty: fmtQty(onHand - reserved),
+          fmtQty2: fmtQty(reserved)
+        })} tone={onHand - reserved < Number(p.reorderPoint) ? 'warning' : 'neutral'} />
+        <StatCard i={1} icon={Coins} label={t('Stock value')} value={formatMoney(value)} hint={t('At moving average cost')} />
+        <StatCard i={2} icon={Percent} label={t('List margin')} value={`${(margin * 100).toFixed(1)}%`} hint={t('{formatMoney} sale · {formatMoney2} cost', {
+          formatMoney: formatMoney(p.salePrice),
+          formatMoney2: formatMoney(p.costPrice)
+        })} />
+        <StatCard i={3} icon={TrendingUp} label={t('Revenue (12 mo)')} value={formatMoney(revenue12)} hint={t('{fmtQty} units sold', {
+          fmtQty: fmtQty(p.sales.reduce((s, m) => s + Number(m.quantity), 0))
+        })} />
       </StatGrid>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader title="Monthly sales" subtitle="Net revenue from issued invoices" />
+          <CardHeader title={t('Monthly sales')} subtitle={t('Net revenue from issued invoices')} />
           {p.sales.length ? (
             <div className="h-64 px-2 pt-4 pb-2">
               <ResponsiveContainer>
                 <BarChart data={p.sales.map((s) => ({ month: s.month, revenue: Number(s.revenue) }))}>
-                  <XAxis dataKey="month" tick={AXIS.tick} axisLine={false} tickLine={false} tickFormatter={(m: string) => new Date(`${m}-01`).toLocaleDateString('en-GB', { month: 'short' })} />
+                  <XAxis dataKey="month" tick={AXIS.tick} axisLine={false} tickLine={false} tickFormatter={(m: string) => new Date(`${m}-01`).toLocaleDateString(dateLocale(), { month: 'short' })} />
                   <Tooltip cursor={{ fill: 'rgba(255,255,255,.03)' }} content={(c) => <ChartTooltip {...c} format={(v) => formatMoney(v)} />} />
-                  <Bar dataKey="revenue" name="Revenue" fill={SERIES[0]} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="revenue" name={t('Revenue')} fill={SERIES[0]} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           ) : (
-            <Empty title="No sales yet" />
+            <Empty title={t('No sales yet')} />
           )}
         </Card>
         <Card className="p-5">
-          <h3 className="text-sm font-semibold text-zinc-100">Details</h3>
+          <h3 className="text-sm font-semibold text-zinc-100">{t('Details')}</h3>
           <KeyValues
             className="mt-2"
             items={[
               ['Sale price', formatMoney(p.salePrice)],
               ['Cost price', formatMoney(p.costPrice)],
-              ['VAT', p.vatCategory === 'standard' ? 'Standard 5%' : p.vatCategory === 'zero' ? 'Zero rated' : 'Exempt'],
+              ['VAT', p.vatCategory === 'standard' ? t('Standard 5%') : p.vatCategory === 'zero' ? t('Zero rated') : t('Exempt')],
               ['Reorder point', fmtQty(p.reorderPoint)],
               ['Reorder quantity', fmtQty(p.reorderQty)],
-              ['Batch tracking', p.trackBatches ? 'Yes' : 'No'],
+              ['Batch tracking', p.trackBatches ? t('Yes') : t('No')],
               ...p.priceListItems.map((i) => [i.priceList.name, formatMoney(i.price)] as [string, string]),
             ]}
           />
         </Card>
       </div>
 
-      <SectionTitle>Stock by warehouse</SectionTitle>
+      <SectionTitle>{t('Stock by warehouse')}</SectionTitle>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {p.stockLevels.map((l) => (
           <Card key={l.warehouse.id} className="p-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-zinc-200">{l.warehouse.name}</span>
+              <span className="text-sm text-zinc-200">{tr(l.warehouse.name)}</span>
               <span className="font-mono text-xs text-zinc-500">{l.warehouse.code}</span>
             </div>
             <p className="mt-2 text-xl font-semibold text-white tabular-nums">{fmtQty(l.onHand)}</p>
             <Progress value={Number(l.onHand) / maxWh} className="mt-2" />
             <p className="mt-2 text-xs text-zinc-500">
-              {fmtQty(Number(l.onHand) - Number(l.reserved))} available · avg {formatMoney(l.avgCost)}
+              {t('{fmtQty} available · avg {formatMoney}', {
+                fmtQty: fmtQty(Number(l.onHand) - Number(l.reserved)),
+                formatMoney: formatMoney(l.avgCost)
+              })}
             </p>
           </Card>
         ))}
       </div>
 
-      <SectionTitle>Recent movements</SectionTitle>
+      <SectionTitle>{t('Recent movements')}</SectionTitle>
       <DataTable
         rows={p.movements}
         rowKey={(m) => m.id}
         columns={[
-          { key: 'when', header: 'When', cell: (m) => fmtDateTime(m.createdAt) },
-          { key: 'type', header: 'Type', cell: (m) => <Badge tone={Number(m.quantity) > 0 ? 'success' : 'crimson'}>{humanize(m.type)}</Badge> },
-          { key: 'ref', header: 'Reference', cell: (m) => <span className="font-mono text-xs">{m.refNumber}</span> },
-          { key: 'wh', header: 'Warehouse', cell: (m) => m.warehouse.code },
-          { key: 'qty', header: 'Quantity', align: 'right', cell: (m) => <span className={Number(m.quantity) > 0 ? 'text-success' : 'text-crimson-300'}>{Number(m.quantity) > 0 ? '+' : ''}{fmtQty(m.quantity)}</span> },
-          { key: 'bal', header: 'Balance', align: 'right', cell: (m) => fmtQty(m.balanceAfter) },
+          { key: 'when', header: t('When'), cell: (m) => fmtDateTime(m.createdAt) },
+          { key: 'type', header: t('Type'), cell: (m) => <Badge tone={Number(m.quantity) > 0 ? 'success' : 'crimson'}>{humanize(m.type)}</Badge> },
+          { key: 'ref', header: t('Reference'), cell: (m) => <span className="font-mono text-xs">{m.refNumber}</span> },
+          { key: 'wh', header: t('Warehouse'), cell: (m) => m.warehouse.code },
+          { key: 'qty', header: t('Quantity'), align: 'right', cell: (m) => <span className={Number(m.quantity) > 0 ? 'text-success' : 'text-crimson-300'}>{Number(m.quantity) > 0 ? '+' : ''}{fmtQty(m.quantity)}</span> },
+          { key: 'bal', header: t('Balance'), align: 'right', cell: (m) => fmtQty(m.balanceAfter) },
         ]}
         mobile={{ title: (m) => `${humanize(m.type)} · ${m.refNumber}`, subtitle: (m) => `${m.warehouse.code} · ${fmtDateTime(m.createdAt)}`, trailing: (m) => `${Number(m.quantity) > 0 ? '+' : ''}${fmtQty(m.quantity)}` }}
       />

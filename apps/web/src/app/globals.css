@@ -4,7 +4,7 @@
    Rayza design tokens: matte black surfaces, matte crimson accent.
    ------------------------------------------------------------------ */
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), 'Vazirmatn Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-ink-950: #070708;
@@ -208,3 +208,18 @@
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ---------- Persian (fa) + RTL ---------- */
+/* Hidden for a frame while a saved Persian preference is applied (see I18N_BOOT_SCRIPT). */
+html.i18n-pending body { visibility: hidden; }
+/* Persian is a cursive script: tracking would break letter joins. */
+html[dir='rtl'] body, html[dir='rtl'] body * { letter-spacing: normal !important; }
+html[dir='rtl'] body { line-height: 1.6; }
+/* Charts keep a left-to-right time axis; their HTML tooltips and legends stay RTL. */
+html[dir='rtl'] .recharts-surface { direction: ltr; }
+/* Numbers, codes and amounts never get reordered by the bidi algorithm. */
+html[dir='rtl'] .num, html[dir='rtl'] .tabular-nums, html[dir='rtl'] .font-mono, html[dir='rtl'] code, html[dir='rtl'] kbd { unicode-bidi: isolate; }
+html[dir='rtl'] span.num, html[dir='rtl'] span.tabular-nums { direction: ltr; }
+/* Truncated Latin data (names, SKUs) keeps its own direction, so the ellipsis lands at its end. */
+html[dir='rtl'] .truncate:not(.text-center):not(.text-end) { unicode-bidi: plaintext; text-align: right; }
+html[dir='rtl'] pre { direction: ltr; text-align: left; }

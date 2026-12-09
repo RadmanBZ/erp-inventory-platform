@@ -38,11 +38,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* ambient gradient field behind every page */}
       <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
         <div
-          className="absolute -top-[30%] left-[20%] size-[70vmax] animate-float rounded-full opacity-[0.55] blur-3xl"
+          className="absolute -top-[30%] start-[20%] size-[70vmax] animate-float rounded-full opacity-[0.55] blur-3xl"
           style={{ background: 'radial-gradient(circle, rgba(122,22,41,.32), transparent 62%)' }}
         />
         <div
-          className="absolute -right-[20%] -bottom-[40%] size-[60vmax] rounded-full opacity-40 blur-3xl"
+          className="absolute -end-[20%] -bottom-[40%] size-[60vmax] rounded-full opacity-40 blur-3xl"
           style={{ background: 'radial-gradient(circle, rgba(217,130,74,.08), transparent 60%)' }}
         />
       </div>

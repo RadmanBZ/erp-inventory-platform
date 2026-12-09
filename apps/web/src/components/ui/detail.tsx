@@ -1,10 +1,10 @@
 'use client';
-
 import { ArrowLeft } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { cn } from '@/lib/cn';
 import { Card } from './card';
+import { tr } from '@/lib/i18n';
 
 export function DetailHeader({
   back,
@@ -24,7 +24,7 @@ export function DetailHeader({
   return (
     <div className="mb-6">
       <Link href={back.href} className="mb-4 inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-crimson-300">
-        <ArrowLeft className="size-3.5" /> {back.label}
+        <ArrowLeft className='size-3.5 rtl:-scale-x-100' /> {tr(back.label)}
       </Link>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
@@ -46,8 +46,8 @@ export function KeyValues({ items, className }: { items: [string, React.ReactNod
     <dl className={cn('divide-y divide-white/[0.04]', className)}>
       {items.map(([k, v]) => (
         <div key={k} className="flex items-start justify-between gap-4 py-2.5 text-sm">
-          <dt className="text-zinc-500">{k}</dt>
-          <dd className="text-right text-zinc-200">{v ?? '—'}</dd>
+          <dt className="text-zinc-500">{tr(k)}</dt>
+          <dd className="text-end text-zinc-200">{typeof v === 'string' ? tr(v) : (v ?? '—')}</dd>
         </div>
       ))}
     </dl>
@@ -82,7 +82,7 @@ export function Stepper({ steps, current, cancelled }: { steps: string[]; curren
                 >
                   {done && !cancelled ? '✓' : i + 1}
                 </motion.span>
-                <span className={cn('text-xs font-medium whitespace-nowrap', done || active ? 'text-zinc-200' : 'text-zinc-600')}>{s}</span>
+                <span className={cn('text-xs font-medium whitespace-nowrap', done || active ? 'text-zinc-200' : 'text-zinc-600')}>{tr(s)}</span>
               </div>
               {i < steps.length - 1 && (
                 <div className="mx-3 h-px flex-1 overflow-hidden bg-white/[0.07]">

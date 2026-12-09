@@ -34,7 +34,7 @@ export function ChartTooltip({
           <div key={String(p.dataKey ?? p.name)} className="flex items-center gap-2">
             <span className="size-2 rounded-full" style={{ background: p.color ?? p.payload?.fill }} />
             <span className="text-zinc-500">{String(p.name)}</span>
-            <span className="ml-auto pl-4 font-mono text-zinc-100 tabular-nums">{format(Number(p.value))}</span>
+            <span className="ms-auto ps-4 font-mono text-zinc-100 tabular-nums">{format(Number(p.value))}</span>
           </div>
         ))}
       </div>

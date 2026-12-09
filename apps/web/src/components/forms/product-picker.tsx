@@ -1,5 +1,4 @@
 'use client';
-
 import { Check, ChevronsUpDown, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -7,6 +6,7 @@ import { useProductOptions } from '@/hooks/use-lookups';
 import { cn } from '@/lib/cn';
 import { formatMoney } from '@/lib/format';
 import type { Product } from '@/lib/types';
+import { t } from '@/lib/i18n';
 
 /** Searchable product combobox with keyboard support (↑ ↓ Enter Esc). */
 export function ProductPicker({
@@ -49,11 +49,11 @@ export function ProductPicker({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={cn('field flex items-center justify-between gap-2 text-left', invalid && 'ring-danger/60')}
+        className={cn('field flex items-center justify-between gap-2 text-start', invalid && 'ring-danger/60')}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span className={cn('truncate', !selected && 'text-zinc-600')}>{selected ? selected.name : 'Choose a product'}</span>
+        <span className={cn('truncate', !selected && 'text-zinc-600')}>{selected ? selected.name : t('Choose a product')}</span>
         <ChevronsUpDown className="size-3.5 shrink-0 text-zinc-500" />
       </button>
       <AnimatePresence>
@@ -66,7 +66,7 @@ export function ProductPicker({
             className="surface absolute z-30 mt-1.5 w-full min-w-72 overflow-hidden p-1.5"
           >
             <div className="relative mb-1">
-              <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-zinc-600" />
+              <Search className="absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-zinc-600" />
               <input
                 autoFocus
                 value={q}
@@ -84,8 +84,8 @@ export function ProductPicker({
                   else return;
                   e.preventDefault();
                 }}
-                placeholder="Search name or SKU"
-                className="h-9 w-full rounded-lg bg-white/[0.04] pr-2 pl-8 text-sm text-white outline-none placeholder:text-zinc-600"
+                placeholder={t('Search name or SKU')}
+                className="h-9 w-full rounded-lg bg-white/[0.04] pe-2 ps-8 text-sm text-white outline-none placeholder:text-zinc-600"
               />
             </div>
             <ul role="listbox" className="max-h-64 overflow-y-auto">
@@ -97,18 +97,21 @@ export function ProductPicker({
                     aria-selected={p.id === value}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => choose(p)}
-                    className={cn('flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm', i === active ? 'bg-crimson-600/20 text-white' : 'text-zinc-300')}
+                    className={cn('flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start text-sm', i === active ? 'bg-crimson-600/20 text-white' : 'text-zinc-300')}
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block truncate">{p.name}</span>
-                      <span className="block font-mono text-[10.5px] text-zinc-500">{p.sku} · {Number(p.available ?? 0).toLocaleString()} avail.</span>
+                      <span className="block font-mono text-[10.5px] text-zinc-500">{t('{sku} · {value} avail.', {
+                          sku: p.sku,
+                          value: Number(p.available ?? 0).toLocaleString('en-US')
+                        })}</span>
                     </span>
                     <span className="text-xs text-zinc-400 tabular-nums">{formatMoney(p.salePrice)}</span>
                     {p.id === value && <Check className="size-3.5 text-crimson-300" />}
                   </button>
                 </li>
               ))}
-              {!options.length && <li className="px-3 py-6 text-center text-xs text-zinc-500">No products match.</li>}
+              {!options.length && <li className="px-3 py-6 text-center text-xs text-zinc-500">{t('No products match.')}</li>}
             </ul>
           </motion.div>
         )}
